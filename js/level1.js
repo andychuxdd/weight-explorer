@@ -203,7 +203,7 @@
       Sfx.win();
     } else if (hp.player < hp.boss || hp.player <= 0) {
       title = "這次輸了。";
-      body += "再掂一掂，就可以再挑戰。";
+      body += "再比較一次，就可以再挑戰。";
       tone = "bad";
       Sfx.lose();
     } else {

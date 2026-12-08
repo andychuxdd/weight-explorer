@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#E8F6FC">
+  <title>第三關｜自訂單位｜重量探險</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="level-page">
+  <div class="wrap">
+    <header class="topbar">
+      <a class="nav-link" href="index.html">主頁</a>
+      <div class="topbar-title">第三關｜自訂單位</div>
+      <span class="spacer"></span>
+      <button type="button" class="sound-btn" data-sound-toggle aria-pressed="false">
+        <span data-sound-label>音效開</span>
+      </button>
+    </header>
+
+    <div class="battle-layout">
+      <section class="battle-scene" id="battle-scene" aria-label="戰鬥場面">
+        <div class="duo">
+          <article class="fighter-card" id="player-card">
+            <p class="who" id="player-label">玩家</p>
+            <div class="sprite-wrap">
+              <img id="battle-player" class="player" alt="校服探險家" src="assets/battle/player-boy-idle.png">
+            </div>
+            <div class="hp-line">
+              <span class="hp-text" id="player-hp-text">HP 5/5</span>
+              <div class="hp-track" id="player-meter" role="meter" aria-label="玩家體力" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5">
+                <div class="hp-fill player" id="player-hp-fill"></div>
+              </div>
+            </div>
+          </article>
+          <p class="round-pill" id="round-pill">第 1／5 題</p>
+          <article class="fighter-card boss" id="boss-card">
+            <p class="who">魔王　砝碼魔王</p>
+            <div class="sprite-wrap">
+              <img id="battle-boss" alt="砝碼魔王" src="assets/battle/boss-weight.svg">
+            </div>
+            <div class="hp-line">
+              <span class="hp-text" id="boss-hp-text">HP 5/5</span>
+              <div class="hp-track" id="boss-meter" role="meter" aria-label="砝碼魔王體力" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5">
+                <div class="hp-fill boss" id="boss-hp-fill"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div id="battle-shot" class="shot" aria-hidden="true"></div>
+      </section>
+
+      <section class="practice" aria-labelledby="prompt-title">
+        <h2 class="prompt" id="prompt-title">用相同重量的小砝碼，量一量物件有多重。<span>每粒砝碼都一樣重，才可以這樣計算。</span></h2>
+        <div class="work stack">
+          <div class="measure" id="measure"></div>
+          <form id="num-form" class="num-row">
+            <label for="num" id="num-label">大約重</label>
+            <input id="num" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="砝碼粒數">
+            <span>粒</span>
+            <button type="submit" class="btn orange">確定</button>
+          </form>
+          <div class="choice-stack" id="choices" hidden>
+            <button type="button" class="btn teal answer" data-choice="left">左邊較重</button>
+            <button type="button" class="btn sand answer" data-choice="same">一樣重</button>
+            <button type="button" class="btn orange answer" data-choice="right">右邊較重</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p id="live" class="sr-only" aria-live="polite"></p>
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-card" id="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <h2 id="sheet-title"></h2>
+      <p id="sheet-body"></p>
+      <div class="sheet-actions" id="sheet-actions"></div>
+    </div>
+  </div>
+  <script src="js/sfx.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/level3.js"></script>
+</body>
+</html>
