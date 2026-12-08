@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="水樽">
-  <ellipse cx="200" cy="348" rx="78" ry="14" fill="#2C241B" opacity=".08"/>
-  <path d="M168 78 H232 V118 C268 132 292 168 292 214 V300 C292 332 268 348 200 348 C132 348 108 332 108 300 V214 C108 168 132 132 168 118 Z" fill="#E7F6F8" stroke="#7DCFD4" stroke-width="6"/>
-  <path d="M114 214 H286 V300 C286 326 262 342 200 342 C138 342 114 326 114 300 Z" fill="#8FD4EA"/>
-  <path d="M168 70 H232 V108 H168 Z" fill="#2A9D8F"/>
-  <rect x="176" y="58" width="48" height="18" rx="6" fill="#C45C26"/>
-  <path d="M128 150 Q160 138 168 168" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".7"/>
-</svg>

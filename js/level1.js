@@ -8,23 +8,23 @@
   var HIT_AT = 650;
 
   var ITEMS = {
-    ball: { name: "足球", line: "一個", src: "assets/objects/football.svg" },
-    ping: { name: "乒乓球", line: "一個", src: "assets/objects/pingpong.svg" },
-    melon: { name: "西瓜", line: "一個", src: "assets/objects/watermelon.svg" },
-    apple: { name: "蘋果", line: "一個", src: "assets/objects/apple.svg" },
+    ball: { name: "足球", line: "一個", src: "assets/objects/football.png" },
+    ping: { name: "乒乓球", line: "一個", src: "assets/objects/pingpong.png" },
+    melon: { name: "西瓜", line: "一個", src: "assets/objects/watermelon.png" },
+    apple: { name: "蘋果", line: "一個", src: "assets/objects/apple.png" },
     bag: { name: "書包", line: "載滿書本", src: "assets/objects/backpack.png" },
     dict: { name: "字典", line: "一本", src: "assets/objects/dictionary.png" },
-    eraser: { name: "橡皮擦", line: "一塊", src: "assets/objects/eraser.svg" },
-    bottle: { name: "水樽", line: "裝滿水", src: "assets/objects/bottle.svg" },
-    pencil: { name: "鉛筆", line: "一支", src: "assets/objects/pencil.svg" }
+    eraser: { name: "擦膠", line: "一塊", src: "assets/objects/eraser.png" },
+    bottle: { name: "水樽", line: "裝有水", src: "assets/objects/bottle.png" },
+    pencil: { name: "鉛筆", line: "一支", src: "assets/objects/pencil.png" }
   };
 
   var ROUNDS = [
     { a: "ball", b: "ping", heavy: "a", say: "一個足球，通常比一個乒乓球重。" },
     { a: "melon", b: "apple", heavy: "a", say: "一個西瓜，通常比一個蘋果重。" },
     { a: "bag", b: "dict", heavy: "a", say: "載滿書本的書包，通常比一本字典重。" },
-    { a: "dict", b: "eraser", heavy: "a", say: "一本字典，通常比一塊橡皮擦重。" },
-    { a: "bottle", b: "pencil", heavy: "a", say: "裝滿水的水樽，通常比一支鉛筆重。" }
+    { a: "dict", b: "eraser", heavy: "a", say: "一本字典，通常比一塊擦膠重。" },
+    { a: "bottle", b: "pencil", heavy: "a", say: "裝有水的水樽，通常比一支鉛筆重。" }
   ];
 
   var hp = { player: HP_MAX, boss: HP_MAX };
@@ -32,6 +32,12 @@
   var correctCount = 0;
   var phase = "play";
   var current = null;
+
+  var BOSS = {
+    idle: "assets/battle/boss-feel-idle.png",
+    attack: "assets/battle/boss-feel-attack.png",
+    hit: "assets/battle/boss-feel-hit.png"
+  };
 
   var scene = document.getElementById("battle-scene");
   var player = document.getElementById("battle-player");
@@ -48,6 +54,8 @@
   ["idle", "attack", "hit"].forEach(function (pose) {
     var img = new Image();
     img.src = Hero.src(pose);
+    var bossImg = new Image();
+    bossImg.src = BOSS[pose];
   });
 
   function later(fn, ms) {
@@ -91,7 +99,7 @@
     img.alt = item.name;
     name.textContent = item.name;
     line.textContent = item.line;
-    card.setAttribute("aria-label", word + "：" + item.name + "（" + item.line + "）。覺得這件較重");
+    card.setAttribute("aria-label", word + "：" + item.name + "（" + item.line + "）。認為這一件較重");
   }
 
   function clearMarks() {
@@ -154,6 +162,7 @@
     scene.classList.remove("shake");
     shot.className = "shot";
     player.src = Hero.src("idle");
+    boss.src = BOSS.idle;
   }
 
   function playVfx(correct) {
@@ -165,6 +174,7 @@
       player.classList.add("lunge");
       shot.className = "shot to-boss";
       later(function () {
+        boss.src = BOSS.hit;
         boss.classList.add("hurt");
         scene.classList.add("shake");
         hp.boss = Math.max(0, hp.boss - 1);
@@ -173,6 +183,7 @@
       }, HIT_AT);
     } else {
       Sfx.hit();
+      boss.src = BOSS.attack;
       boss.classList.add("lunge");
       player.src = Hero.src("hit");
       player.classList.add("hurt");
@@ -199,11 +210,11 @@
     var tone = "ok";
     if (hp.boss <= 0 || hp.player > hp.boss) {
       title = "你贏了！";
-      body += "感覺魔王被你比下去了。";
+      body += "你已經擊敗感覺魔王。";
       Sfx.win();
     } else if (hp.player < hp.boss || hp.player <= 0) {
       title = "這次輸了。";
-      body += "再比較一次，就可以再挑戰。";
+      body += "請再比較物件的重量，然後重新挑戰。";
       tone = "bad";
       Sfx.lose();
     } else {

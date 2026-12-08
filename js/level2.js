@@ -4,13 +4,13 @@
   if (!window.Hero || Hero.require("level2.html")) return;
 
   var ITEMS = {
-    ball: { name: "足球", src: "assets/objects/football.svg" },
-    ping: { name: "乒乓球", src: "assets/objects/pingpong.svg" },
-    melon: { name: "西瓜", src: "assets/objects/watermelon.svg" },
-    apple: { name: "蘋果", src: "assets/objects/apple.svg" },
-    eraser: { name: "橡皮擦", src: "assets/objects/eraser.svg" },
-    bottle: { name: "水樽", src: "assets/objects/bottle.svg" },
-    pencil: { name: "鉛筆", src: "assets/objects/pencil.svg" }
+    ball: { name: "足球", src: "assets/objects/football.png" },
+    ping: { name: "乒乓球", src: "assets/objects/pingpong.png" },
+    melon: { name: "西瓜", src: "assets/objects/watermelon.png" },
+    apple: { name: "蘋果", src: "assets/objects/apple.png" },
+    eraser: { name: "擦膠", src: "assets/objects/eraser.png" },
+    bottle: { name: "水樽", src: "assets/objects/bottle.png" },
+    pencil: { name: "鉛筆", src: "assets/objects/pencil.png" }
   };
 
   var ROUNDS = [
