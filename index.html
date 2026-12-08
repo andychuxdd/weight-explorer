@@ -2,27 +2,80 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF6EB">
   <title>重量探險</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #f4efe4;
-      color: #0e6b6b;
-      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    }
-    main { text-align: center; padding: 2rem; }
-    h1 { margin: 0 0 0.75rem; font-weight: 500; letter-spacing: 0.12em; }
-    p { margin: 0; }
-  </style>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main>
-    <h1>重量探險</h1>
-    <p>本站正在建置中，稍後推出。</p>
-  </main>
+  <a class="skip" href="#levels">跳到關卡</a>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="nav-link is-current" href="index.html" aria-current="page">主頁</a>
+      <strong class="brand-name">重量探險</strong>
+      <span class="spacer"></span>
+      <button type="button" class="sound-btn" data-sound-toggle aria-pressed="false">
+        <span data-sound-label>音效開</span>
+      </button>
+    </header>
+
+    <section class="banner" aria-labelledby="banner-title">
+      <div class="banner-copy">
+        <h1 id="banner-title">重量探險</h1>
+        <p class="lead">小三度量｜認識克（g）和公斤（kg），比較物件的重量</p>
+        <p class="sub">選擇校服探險家，挑戰四個重量魔王。</p>
+        <a class="btn orange" id="start" data-play href="select.html?next=level1.html">開始探險</a>
+      </div>
+      <div class="banner-art" aria-hidden="true">
+        <div class="hero-frame"><img src="assets/battle/player-boy-idle.png" alt=""></div>
+        <div class="hero-frame"><img src="assets/battle/player-girl-idle.png" alt=""></div>
+      </div>
+    </section>
+
+    <p class="hero-status" id="hero-status">進入關卡前，請先選擇主角。</p>
+    <p class="hero-links"><a id="change-hero" href="select.html?next=level1.html">選擇主角</a></p>
+
+    <div class="level-grid" id="levels">
+      <article class="level-card">
+        <p class="band">第一關</p>
+        <h2>掂掂邊件重</h2>
+        <p class="desc">憑感覺比較輕重</p>
+        <a class="btn teal wide" data-play href="select.html?next=level1.html">開始</a>
+      </article>
+      <article class="level-card">
+        <p class="band">第二關</p>
+        <h2>天平比一比</h2>
+        <p class="desc">用天平直接比較</p>
+        <button type="button" class="btn teal wide" disabled>稍後開放</button>
+      </article>
+      <article class="level-card">
+        <p class="band">第三關</p>
+        <h2>自訂單位</h2>
+        <p class="desc">用相同的砝碼比較重量</p>
+        <button type="button" class="btn teal wide" disabled>稍後開放</button>
+      </article>
+      <article class="level-card">
+        <p class="band">第四關</p>
+        <h2>克與公斤</h2>
+        <p class="desc">讀磅、估重、選單位</p>
+        <button type="button" class="btn teal wide" disabled>稍後開放</button>
+      </article>
+    </div>
+
+    <section class="duel" aria-labelledby="duel-title">
+      <div>
+        <h2 id="duel-title">雙人對戰（稍後）</h2>
+        <p>同一部 iPad，左右同時作答。</p>
+      </div>
+      <button type="button" class="btn teal" disabled>稍後開放</button>
+    </section>
+
+    <footer class="site-foot">小三數學・3M5 重量。這一課比較物件的重量，單位是 g 和 kg。</footer>
+  </div>
+  <noscript><p class="noscript">請開啟 JavaScript，才能選擇主角和進行關卡。</p></noscript>
+  <script src="js/sfx.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

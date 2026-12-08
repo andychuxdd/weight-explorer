@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="足球">
+  <ellipse cx="200" cy="332" rx="108" ry="16" fill="#2C241B" opacity=".08"/>
+  <defs>
+    <radialGradient id="ball" cx="34%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#EEF2F3"/>
+      <stop offset="100%" stop-color="#C9D3D7"/>
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="186" r="126" fill="url(#ball)" stroke="#24363A" stroke-width="8"/>
+  <polygon points="200,118 236,144 222,186 178,186 164,144" fill="#24363A"/>
+  <path d="M200 118 L200 78 M236 144 L286 118 M222 186 L270 214 M178 186 L130 214 M164 144 L114 118" fill="none" stroke="#24363A" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="158" cy="142" rx="26" ry="12" fill="#FFFFFF" opacity=".7"/>
+</svg>

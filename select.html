@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF6EB">
+  <title>選擇主角｜重量探險</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pick-page">
+  <main class="pick">
+    <header class="topbar">
+      <a class="nav-link" href="index.html">主頁</a>
+      <strong class="brand-name">選擇主角</strong>
+      <span class="spacer"></span>
+      <button type="button" class="sound-btn" data-sound-toggle aria-pressed="false">
+        <span data-sound-label>音效開</span>
+      </button>
+    </header>
+    <h1 class="pick-title">選擇主角</h1>
+    <p class="pick-lead">請選擇一位校服探險家。選好之後，就會進入第一關。</p>
+    <div class="pick-grid">
+      <button type="button" class="pick-card" data-hero="boy">
+        <span class="pick-photo"><img src="assets/battle/player-boy-idle.png" alt=""></span>
+        <span class="pick-name">男探險家（校服）</span>
+      </button>
+      <button type="button" class="pick-card" data-hero="girl">
+        <span class="pick-photo"><img src="assets/battle/player-girl-idle.png" alt=""></span>
+        <span class="pick-name">女探險家（校服）</span>
+      </button>
+    </div>
+  </main>
+  <script src="js/sfx.js"></script>
+  <script src="js/hero.js"></script>
+  <script>
+    (function () {
+      var allow = { "level1.html": true, "index.html": true };
+      document.querySelectorAll("[data-hero]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          Hero.set(button.getAttribute("data-hero"));
+          var next = "";
+          try { next = new URLSearchParams(location.search).get("next") || ""; }
+          catch (err) { next = ""; }
+          location.href = allow[next] ? next : "index.html";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

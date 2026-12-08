@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="鉛筆">
+  <ellipse cx="210" cy="336" rx="120" ry="14" fill="#2C241B" opacity=".08"/>
+  <g transform="rotate(-38 200 190)">
+    <rect x="168" y="48" width="64" height="250" rx="8" fill="#F6C94A"/>
+    <rect x="168" y="48" width="64" height="36" rx="8" fill="#F3A7B5"/>
+    <rect x="168" y="78" width="64" height="16" fill="#C9CED2"/>
+    <polygon points="168,298 232,298 200,352" fill="#F4E2C4"/>
+    <polygon points="184,318 216,318 200,352" fill="#3A3530"/>
+    <rect x="196" y="94" width="8" height="200" fill="#E2B433" opacity=".7"/>
+  </g>
+</svg>

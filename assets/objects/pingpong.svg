@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="乒乓球">
+  <ellipse cx="200" cy="332" rx="108" ry="16" fill="#2C241B" opacity=".08"/>
+  <defs>
+    <radialGradient id="pp" cx="36%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#FFF7EE"/>
+      <stop offset="45%" stop-color="#F6D7B0"/>
+      <stop offset="100%" stop-color="#E8913A"/>
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="188" r="132" fill="url(#pp)"/>
+  <path d="M120 210 Q200 250 280 200" fill="none" stroke="#C45C26" stroke-width="8" opacity=".35" stroke-linecap="round"/>
+  <ellipse cx="156" cy="140" rx="40" ry="20" fill="#FFFFFF" opacity=".7"/>
+</svg>

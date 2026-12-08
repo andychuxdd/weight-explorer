@@ -1,0 +1,262 @@
+(function () {
+  "use strict";
+
+  if (!window.Hero || Hero.require("level1.html")) return;
+
+  var HP_MAX = 5;
+  var VFX_MS = 1200;
+  var HIT_AT = 650;
+
+  var ITEMS = {
+    ball: { name: "足球", line: "一個", src: "assets/objects/football.svg" },
+    ping: { name: "乒乓球", line: "一個", src: "assets/objects/pingpong.svg" },
+    melon: { name: "西瓜", line: "一個", src: "assets/objects/watermelon.svg" },
+    apple: { name: "蘋果", line: "一個", src: "assets/objects/apple.svg" },
+    bag: { name: "書包", line: "載滿書本", src: "assets/objects/backpack.png" },
+    dict: { name: "字典", line: "一本", src: "assets/objects/dictionary.png" },
+    eraser: { name: "橡皮擦", line: "一塊", src: "assets/objects/eraser.svg" },
+    bottle: { name: "水樽", line: "裝滿水", src: "assets/objects/bottle.svg" },
+    pencil: { name: "鉛筆", line: "一支", src: "assets/objects/pencil.svg" }
+  };
+
+  var ROUNDS = [
+    { a: "ball", b: "ping", heavy: "a", say: "一個足球，通常比一個乒乓球重。" },
+    { a: "melon", b: "apple", heavy: "a", say: "一個西瓜，通常比一個蘋果重。" },
+    { a: "bag", b: "dict", heavy: "a", say: "載滿書本的書包，通常比一本字典重。" },
+    { a: "dict", b: "eraser", heavy: "a", say: "一本字典，通常比一塊橡皮擦重。" },
+    { a: "bottle", b: "pencil", heavy: "a", say: "裝滿水的水樽，通常比一支鉛筆重。" }
+  ];
+
+  var hp = { player: HP_MAX, boss: HP_MAX };
+  var roundIndex = 0;
+  var correctCount = 0;
+  var phase = "play";
+  var current = null;
+
+  var scene = document.getElementById("battle-scene");
+  var player = document.getElementById("battle-player");
+  var boss = document.getElementById("battle-boss");
+  var shot = document.getElementById("battle-shot");
+  var pill = document.getElementById("round-pill");
+  var sheet = document.getElementById("sheet");
+  var sheetCard = document.getElementById("sheet-card");
+  var sheetTitle = document.getElementById("sheet-title");
+  var sheetBody = document.getElementById("sheet-body");
+  var sheetActions = document.getElementById("sheet-actions");
+  var live = document.getElementById("live");
+
+  ["idle", "attack", "hit"].forEach(function (pose) {
+    var img = new Image();
+    img.src = Hero.src(pose);
+  });
+
+  function later(fn, ms) {
+    return setTimeout(fn, ms);
+  }
+
+  function deal(round) {
+    var swap = Math.random() < 0.5;
+    var leftId = swap ? round.b : round.a;
+    var rightId = swap ? round.a : round.b;
+    var heavySide = round.heavy === "a" ? (swap ? "right" : "left") : (swap ? "left" : "right");
+    return {
+      left: ITEMS[leftId],
+      right: ITEMS[rightId],
+      heavySide: heavySide,
+      say: round.say
+    };
+  }
+
+  function renderHp() {
+    ["player", "boss"].forEach(function (who) {
+      var value = hp[who];
+      var fill = document.getElementById(who + "-hp-fill");
+      var text = document.getElementById(who + "-hp-text");
+      var meter = document.getElementById(who + "-meter");
+      var card = document.getElementById(who + "-card");
+      if (fill) fill.style.width = (value / HP_MAX) * 100 + "%";
+      if (text) text.textContent = "HP " + value + "/" + HP_MAX;
+      if (meter) meter.setAttribute("aria-valuenow", String(value));
+      if (card) card.classList.toggle("low", value > 0 && value <= 2);
+    });
+  }
+
+  function paintSide(side, item) {
+    var img = document.getElementById("img-" + side);
+    var name = document.getElementById("name-" + side);
+    var line = document.getElementById("line-" + side);
+    var card = document.getElementById("card-" + side);
+    var word = side === "left" ? "左邊" : "右邊";
+    img.src = item.src;
+    img.alt = item.name;
+    name.textContent = item.name;
+    line.textContent = item.line;
+    card.setAttribute("aria-label", word + "：" + item.name + "（" + item.line + "）。覺得這件較重");
+  }
+
+  function clearMarks() {
+    document.querySelectorAll("[data-side]").forEach(function (el) {
+      el.classList.remove("is-right", "is-wrong", "is-picked");
+      el.disabled = false;
+    });
+  }
+
+  function lockChoices() {
+    document.querySelectorAll("[data-side]").forEach(function (el) { el.disabled = true; });
+  }
+
+  function showRound() {
+    phase = "play";
+    current = deal(ROUNDS[roundIndex]);
+    pill.textContent = "第 " + (roundIndex + 1) + "／" + ROUNDS.length + " 題";
+    paintSide("left", current.left);
+    paintSide("right", current.right);
+    clearMarks();
+  }
+
+  function openSheet(title, body, buttons, tone) {
+    sheet.hidden = false;
+    sheetTitle.textContent = title;
+    sheetBody.textContent = body;
+    sheetCard.classList.remove("is-ok", "is-bad");
+    if (tone === "ok") sheetCard.classList.add("is-ok");
+    if (tone === "bad") sheetCard.classList.add("is-bad");
+    sheetActions.innerHTML = "";
+    buttons.forEach(function (spec, index) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn " + (spec.kind || "orange");
+      button.textContent = spec.label;
+      button.addEventListener("click", spec.onClick);
+      sheetActions.appendChild(button);
+      if (index === 0) button.focus();
+    });
+    if (live) live.textContent = title + body;
+  }
+
+  function closeSheet() {
+    sheet.hidden = true;
+    sheetActions.innerHTML = "";
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }
+
+  function floatDmg(host) {
+    var el = document.createElement("span");
+    el.className = "dmg";
+    el.textContent = "-1";
+    host.appendChild(el);
+    later(function () { el.remove(); }, VFX_MS);
+  }
+
+  function resetActors() {
+    player.classList.remove("lunge", "hurt");
+    boss.classList.remove("lunge", "hurt");
+    scene.classList.remove("shake");
+    shot.className = "shot";
+    player.src = Hero.src("idle");
+  }
+
+  function playVfx(correct) {
+    phase = "vfx";
+    resetActors();
+    if (correct) {
+      Sfx.attack();
+      player.src = Hero.src("attack");
+      player.classList.add("lunge");
+      shot.className = "shot to-boss";
+      later(function () {
+        boss.classList.add("hurt");
+        scene.classList.add("shake");
+        hp.boss = Math.max(0, hp.boss - 1);
+        renderHp();
+        floatDmg(document.getElementById("boss-card"));
+      }, HIT_AT);
+    } else {
+      Sfx.hit();
+      boss.classList.add("lunge");
+      player.src = Hero.src("hit");
+      player.classList.add("hurt");
+      shot.className = "shot to-player";
+      later(function () {
+        scene.classList.add("shake");
+        hp.player = Math.max(0, hp.player - 1);
+        renderHp();
+        floatDmg(document.getElementById("player-card"));
+      }, HIT_AT);
+    }
+    later(function () {
+      resetActors();
+      roundIndex += 1;
+      if (hp.player <= 0 || hp.boss <= 0 || roundIndex >= ROUNDS.length) endRound();
+      else showRound();
+    }, VFX_MS);
+  }
+
+  function endRound() {
+    phase = "over";
+    var title;
+    var body = "你答對了 " + correctCount + "／" + ROUNDS.length + " 題。";
+    var tone = "ok";
+    if (hp.boss <= 0 || hp.player > hp.boss) {
+      title = "你贏了！";
+      body += "感覺魔王被你比下去了。";
+      Sfx.win();
+    } else if (hp.player < hp.boss || hp.player <= 0) {
+      title = "這次輸了。";
+      body += "再掂一掂，就可以再挑戰。";
+      tone = "bad";
+      Sfx.lose();
+    } else {
+      title = "打成平手。";
+      body += "兩邊體力一樣。";
+      tone = "";
+    }
+    openSheet(title, body, [
+      { label: "再玩一次", kind: "orange", onClick: function () { location.reload(); } },
+      { label: "返回主頁", kind: "teal", onClick: function () { location.href = "index.html"; } }
+    ], tone);
+  }
+
+  function choose(side) {
+    if (phase !== "play" || !current) return;
+    if (side !== "left" && side !== "right") return;
+    phase = "feedback";
+    lockChoices();
+    var correct = side === current.heavySide;
+    if (correct) correctCount += 1;
+    document.querySelectorAll('[data-side="' + side + '"]').forEach(function (el) {
+      el.classList.add("is-picked");
+      el.classList.add(correct ? "is-right" : "is-wrong");
+    });
+    document.querySelectorAll('[data-side="' + current.heavySide + '"]').forEach(function (el) {
+      el.classList.add("is-right");
+    });
+    if (correct) Sfx.ok();
+    else Sfx.bad();
+    openSheet(correct ? "答對了！" : "答錯了。", current.say, [
+      {
+        label: "繼續",
+        kind: "orange",
+        onClick: function () {
+          closeSheet();
+          playVfx(correct);
+        }
+      }
+    ], correct ? "ok" : "bad");
+  }
+
+  document.getElementById("pair").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-side]");
+    if (!button || button.disabled) return;
+    choose(button.getAttribute("data-side"));
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape" || sheet.hidden) return;
+    var button = sheetActions.querySelector("button");
+    if (button) button.click();
+  });
+
+  renderHp();
+  showRound();
+})();
