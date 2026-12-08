@@ -145,9 +145,10 @@
     });
   }
 
-  function askingWord(mode) {
-    return mode === "light" ? "較輕" : "較重";
-  }
+  var PROMPTS = {
+    heavy: "邊一件物件較重？想一想平日放在手上的感覺，再選答案。",
+    light: "邊一件物件較輕？想一想平日放在手上的感覺，再選答案。"
+  };
 
   function paintSide(side, item, mode) {
     var img = document.getElementById("img-" + side);
@@ -155,22 +156,26 @@
     var line = document.getElementById("line-" + side);
     var card = document.getElementById("card-" + side);
     var word = side === "left" ? "左邊" : "右邊";
+    var choice = word + (mode === "light" ? "較輕" : "較重");
     img.src = item.src;
     img.alt = item.name;
     name.textContent = item.name;
     line.textContent = item.line;
-    card.setAttribute("aria-label", word + "：" + item.name + "（" + item.line + "）。認為這一件" + askingWord(mode));
+    card.setAttribute("aria-label", choice + "：" + item.name + "（" + item.line + "）");
   }
 
   function paintPrompt(mode) {
     var title = document.getElementById("prompt-title");
-    var word = askingWord(mode);
+    var text = mode === "light" ? PROMPTS.light : PROMPTS.heavy;
+    var split = text.indexOf("？");
     if (title) {
-      title.innerHTML = "哪一件物件" + word + "？<span>請想想平日用手感覺重量的經驗，再選擇答案。</span>";
+      title.innerHTML = text.slice(0, split + 1) + "<span>" + text.slice(split + 1) + "</span>";
     }
     document.querySelectorAll(".answer[data-side]").forEach(function (button) {
       var side = button.getAttribute("data-side") === "left" ? "左邊" : "右邊";
-      button.textContent = side + word;
+      var label = side + (mode === "light" ? "較輕" : "較重");
+      button.textContent = label;
+      button.setAttribute("aria-label", label);
     });
   }
 
