@@ -45,7 +45,10 @@
       img.alt = label;
     }
     var name = document.getElementById("player-label");
-    if (name && label) name.textContent = "玩家　" + label;
+    if (name && label) {
+      var shortName = read() === "girl" ? "女探險家" : "男探險家";
+      name.textContent = shortName;
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", paint);
