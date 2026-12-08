@@ -19,13 +19,66 @@
     pencil: { name: "鉛筆", line: "一支", src: "assets/objects/pencil.png" }
   };
 
-  var ROUNDS = [
-    { a: "ball", b: "ping", heavy: "a", say: "一個足球，通常比一個乒乓球重。" },
-    { a: "melon", b: "apple", heavy: "a", say: "一個西瓜，通常比一個蘋果重。" },
-    { a: "bag", b: "dict", heavy: "a", say: "載滿書本的書包，通常比一本字典重。" },
-    { a: "dict", b: "eraser", heavy: "a", say: "一本字典，通常比一塊擦膠重。" },
-    { a: "bottle", b: "pencil", heavy: "a", say: "裝有水的水樽，通常比一支鉛筆重。" }
+  var PAIRS = [
+    {
+      a: "ball", b: "ping", heavy: "a",
+      sayHeavy: "一個足球，通常比一個乒乓球重。",
+      sayLight: "一個乒乓球，通常比一個足球輕。"
+    },
+    {
+      a: "melon", b: "apple", heavy: "a",
+      sayHeavy: "一個西瓜，通常比一個蘋果重。",
+      sayLight: "一個蘋果，通常比一個西瓜輕。"
+    },
+    {
+      a: "bag", b: "dict", heavy: "a",
+      sayHeavy: "載滿書本的書包，通常比一本字典重。",
+      sayLight: "一本字典，通常比載滿書本的書包輕。"
+    },
+    {
+      a: "dict", b: "eraser", heavy: "a",
+      sayHeavy: "一本字典，通常比一塊擦膠重。",
+      sayLight: "一塊擦膠，通常比一本字典輕。"
+    },
+    {
+      a: "bottle", b: "pencil", heavy: "a",
+      sayHeavy: "裝有水的水樽，通常比一支鉛筆重。",
+      sayLight: "一支鉛筆，通常比裝有水的水樽輕。"
+    }
   ];
+
+  function shuffle(list) {
+    var copy = list.slice();
+    var i;
+    for (i = copy.length - 1; i > 0; i -= 1) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function buildSession() {
+    var rounds = shuffle(PAIRS).map(function (pair) {
+      return {
+        a: pair.a,
+        b: pair.b,
+        heavy: pair.heavy,
+        sayHeavy: pair.sayHeavy,
+        sayLight: pair.sayLight,
+        mode: Math.random() < 0.5 ? "light" : "heavy"
+      };
+    });
+    var lightCount = rounds.filter(function (round) { return round.mode === "light"; }).length;
+    if (lightCount === 0 || lightCount === rounds.length) {
+      var flip = Math.floor(Math.random() * rounds.length);
+      rounds[flip].mode = rounds[flip].mode === "light" ? "heavy" : "light";
+    }
+    return rounds;
+  }
+
+  var ROUNDS = buildSession();
 
   var hp = { player: HP_MAX, boss: HP_MAX };
   var roundIndex = 0;
@@ -67,11 +120,14 @@
     var leftId = swap ? round.b : round.a;
     var rightId = swap ? round.a : round.b;
     var heavySide = round.heavy === "a" ? (swap ? "right" : "left") : (swap ? "left" : "right");
+    var lightSide = heavySide === "left" ? "right" : "left";
+    var mode = round.mode === "light" ? "light" : "heavy";
     return {
       left: ITEMS[leftId],
       right: ITEMS[rightId],
-      heavySide: heavySide,
-      say: round.say
+      mode: mode,
+      answerSide: mode === "light" ? lightSide : heavySide,
+      say: mode === "light" ? round.sayLight : round.sayHeavy
     };
   }
 
@@ -89,7 +145,11 @@
     });
   }
 
-  function paintSide(side, item) {
+  function askingWord(mode) {
+    return mode === "light" ? "較輕" : "較重";
+  }
+
+  function paintSide(side, item, mode) {
     var img = document.getElementById("img-" + side);
     var name = document.getElementById("name-" + side);
     var line = document.getElementById("line-" + side);
@@ -99,7 +159,19 @@
     img.alt = item.name;
     name.textContent = item.name;
     line.textContent = item.line;
-    card.setAttribute("aria-label", word + "：" + item.name + "（" + item.line + "）。認為這一件較重");
+    card.setAttribute("aria-label", word + "：" + item.name + "（" + item.line + "）。認為這一件" + askingWord(mode));
+  }
+
+  function paintPrompt(mode) {
+    var title = document.getElementById("prompt-title");
+    var word = askingWord(mode);
+    if (title) {
+      title.innerHTML = "哪一件物件" + word + "？<span>請想想平日用手感覺重量的經驗，再選擇答案。</span>";
+    }
+    document.querySelectorAll(".answer[data-side]").forEach(function (button) {
+      var side = button.getAttribute("data-side") === "left" ? "左邊" : "右邊";
+      button.textContent = side + word;
+    });
   }
 
   function clearMarks() {
@@ -117,8 +189,9 @@
     phase = "play";
     current = deal(ROUNDS[roundIndex]);
     pill.textContent = "第 " + (roundIndex + 1) + "／" + ROUNDS.length + " 題";
-    paintSide("left", current.left);
-    paintSide("right", current.right);
+    paintPrompt(current.mode);
+    paintSide("left", current.left, current.mode);
+    paintSide("right", current.right, current.mode);
     clearMarks();
   }
 
@@ -233,13 +306,13 @@
     if (side !== "left" && side !== "right") return;
     phase = "feedback";
     lockChoices();
-    var correct = side === current.heavySide;
+    var correct = side === current.answerSide;
     if (correct) correctCount += 1;
     document.querySelectorAll('[data-side="' + side + '"]').forEach(function (el) {
       el.classList.add("is-picked");
       el.classList.add(correct ? "is-right" : "is-wrong");
     });
-    document.querySelectorAll('[data-side="' + current.heavySide + '"]').forEach(function (el) {
+    document.querySelectorAll('[data-side="' + current.answerSide + '"]').forEach(function (el) {
       el.classList.add("is-right");
     });
     if (correct) Sfx.ok();
