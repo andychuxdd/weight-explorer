@@ -45,7 +45,12 @@
 
   battle = Battle.create({
     total: ROUNDS.length,
-    bossSrc: "assets/battle/boss-scale.svg",
+    bossSrc: "assets/battle/boss-scale-idle.png",
+    bossPoses: {
+      idle: "assets/battle/boss-scale-idle.png",
+      attack: "assets/battle/boss-scale-attack.png",
+      hit: "assets/battle/boss-scale-hit.png"
+    },
     winExtra: "磅秤魔王被你讀下去了。",
     loseExtra: "再讀一讀刻度，就可以再挑戰。",
     onNext: function () { showRound(); }

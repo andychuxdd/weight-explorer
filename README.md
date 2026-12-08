@@ -8,7 +8,7 @@
 
 線上預覽：<https://andychuxdd.github.io/weight-explorer/>
 
-第一關物件是 `assets/objects/` 的白底 PNG。卡片用白底和 `object-fit: contain` 顯示整張畫布，不裁白邊、不去背。乒乓球在畫布上較小，這樣才保住和足球的大小比例。第二關、第三關的天平、砝碼，以及天平魔王、砝碼魔王、磅秤魔王仍是扁平圖示。
+第一關物件是 `assets/objects/` 的白底 PNG。卡片用白底和 `object-fit: contain` 顯示整張畫布，不裁白邊、不去背。乒乓球在畫布上較小，這樣才保住和足球的大小比例。第二關、第三關的天平、砝碼，以及天平魔王、砝碼魔王仍是扁平圖示。磅秤魔王是站立全身圖 `assets/battle/boss-scale-idle.png`（另有 attack、hit）。
 
 ## 本地預覽
 

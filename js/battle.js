@@ -8,6 +8,7 @@
   function create(opts) {
     var total = opts.total;
     var bossSrc = opts.bossSrc;
+    var bossPoses = opts.bossPoses || null;
     var hp = { player: HP_MAX, boss: HP_MAX };
     var phase = "play";
     var correctCount = 0;
@@ -24,11 +25,22 @@
     var sheetActions = document.getElementById("sheet-actions");
     var live = document.getElementById("live");
 
+    function bossFile(pose) {
+      if (bossPoses && bossPoses[pose]) return bossPoses[pose];
+      if (pose === "idle") return bossSrc || "";
+      return "";
+    }
+
     ["idle", "attack", "hit"].forEach(function (pose) {
       var img = new Image();
       img.src = root.Hero.src(pose);
+      var file = bossFile(pose);
+      if (file) {
+        var bossImg = new Image();
+        bossImg.src = file;
+      }
     });
-    if (boss && bossSrc) boss.src = bossSrc;
+    if (boss && bossFile("idle")) boss.src = bossFile("idle");
 
     function later(fn, ms) {
       return setTimeout(fn, ms);
@@ -92,7 +104,7 @@
       scene.classList.remove("shake");
       shot.className = "shot";
       player.src = root.Hero.src("idle");
-      if (bossSrc) boss.src = bossSrc;
+      if (bossFile("idle")) boss.src = bossFile("idle");
     }
 
     function playVfx(correct, done) {
@@ -104,6 +116,7 @@
         player.classList.add("lunge");
         shot.className = "shot to-boss";
         later(function () {
+          if (bossFile("hit")) boss.src = bossFile("hit");
           boss.classList.add("hurt");
           scene.classList.add("shake");
           hp.boss = Math.max(0, hp.boss - 1);
@@ -112,6 +125,7 @@
         }, HIT_AT);
       } else {
         root.Sfx.hit();
+        if (bossFile("attack")) boss.src = bossFile("attack");
         boss.classList.add("lunge");
         player.src = root.Hero.src("hit");
         player.classList.add("hurt");
