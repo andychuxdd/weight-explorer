@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- 第三關｜相同砝碼（學生拖用）。128×128，透明底 -->
+  <rect x="48" y="10" width="32" height="22" rx="8" fill="#5E727A" stroke="#0F2E36" stroke-width="5"/>
+  <rect x="18" y="30" width="92" height="88" rx="22" fill="#6E838B" stroke="#0F2E36" stroke-width="5"/>
+  <path d="M26 56 Q64 40 102 56" fill="none" stroke="#9FB3BA" stroke-width="6" stroke-linecap="round"/>
+  <rect x="28" y="40" width="72" height="68" rx="16" fill="none" stroke="#0E9AA7" stroke-width="4" opacity="0.9"/>
+  <text x="64" y="94" text-anchor="middle" font-family="Noto Sans CJK HK, Noto Sans TC, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF" stroke="#0F2E36" stroke-width="3" paint-order="stroke">1</text>
+</svg>

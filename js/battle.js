@@ -184,6 +184,20 @@
     return {
       showPill: showPill,
       busy: function () { return phase !== "play"; },
+      note: function (say) {
+        if (phase !== "play") return;
+        phase = "feedback";
+        openSheet("請先放砝碼", say, [
+          {
+            label: "知道了",
+            kind: "orange",
+            onClick: function () {
+              closeSheet();
+              phase = "play";
+            }
+          }
+        ], "");
+      },
       grade: function (correct, say) {
         if (phase !== "play") return;
         phase = "feedback";

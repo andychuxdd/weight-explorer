@@ -8,7 +8,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="level-page">
+<body class="level-page level-unit">
   <div class="wrap">
     <header class="topbar">
       <a class="nav-link" href="index.html">主頁</a>
@@ -52,19 +52,46 @@
       </section>
 
       <section class="practice" aria-labelledby="prompt-title">
-        <h2 class="prompt" id="prompt-title">用相同重量的小砝碼，量一量物件有多重。<span>每粒砝碼都一樣重，才可以這樣計算。</span></h2>
-        <div class="work stack">
-          <div class="measure" id="measure"></div>
-          <form id="num-form" class="num-row">
-            <label for="num" id="num-label">大約重</label>
-            <input id="num" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="砝碼粒數">
-            <span>粒</span>
-            <button type="submit" class="btn orange">確定</button>
-          </form>
-          <div class="choice-stack" id="choices" hidden>
-            <button type="button" class="btn teal answer" data-choice="left">左邊較重</button>
-            <button type="button" class="btn sand answer" data-choice="same">一樣重</button>
-            <button type="button" class="btn orange answer" data-choice="right">右邊較重</button>
+        <h2 class="prompt" id="prompt-title">用相同的砝碼，量一量這個物件大約有多重。<span>把砝碼拖到盤子上，直到你覺得和物件一樣重，再按確定。</span></h2>
+
+        <div id="measure-panel">
+          <div class="measure-work">
+            <div class="object-card">
+              <img id="measure-img" alt="">
+              <div class="object-text">
+                <p class="object-name" id="measure-name"></p>
+                <p class="object-q">大約重幾粒砝碼？</p>
+              </div>
+            </div>
+            <div class="drop-zone" id="drop-zone" aria-label="放砝碼的盤子">
+              <span class="zone-label">放砝碼的盤子</span>
+              <div class="pan-weights" id="pan-weights"></div>
+              <img class="pan" src="assets/objects/pan.png" alt="">
+              <p class="zone-hint">按一下盤上的砝碼，可以拿走。</p>
+            </div>
+          </div>
+          <div class="bottom-row">
+            <div class="tray" aria-label="砝碼盤">
+              <p class="tray-label">砝碼盤<br><small>每粒砝碼都一樣重。</small></p>
+              <div class="tray-weights" id="tray-weights">
+                <button type="button" class="weight source" aria-label="砝碼，拖到盤子上"><img src="assets/objects/unit-weight-chip.png" alt=""></button>
+                <button type="button" class="weight source" aria-label="砝碼，拖到盤子上"><img src="assets/objects/unit-weight-chip.png" alt=""></button>
+                <button type="button" class="weight source" aria-label="砝碼，拖到盤子上"><img src="assets/objects/unit-weight-chip.png" alt=""></button>
+              </div>
+            </div>
+            <p class="counter" aria-live="polite">已放：<b id="placed-count">0</b> 粒</p>
+            <button type="button" class="btn orange" id="confirm">確定</button>
+          </div>
+        </div>
+
+        <div id="compare-panel" hidden>
+          <div class="compare-work">
+            <div class="pair" id="compare-pair"></div>
+            <div class="choice-stack" id="choices">
+              <button type="button" class="btn teal answer" data-choice="left">左邊較重</button>
+              <button type="button" class="btn sand answer" data-choice="same">一樣重</button>
+              <button type="button" class="btn orange answer" data-choice="right">右邊較重</button>
+            </div>
           </div>
         </div>
       </section>

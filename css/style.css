@@ -1150,6 +1150,286 @@ body.level-page .topbar { flex: none; }
   .bal-pan img { width: 72px; height: 64px; }
 }
 
+.level-unit .practice { overflow: visible; }
+
+.level-unit .measure-work {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 12px;
+}
+
+.level-unit .object-card,
+.level-unit .drop-zone,
+.level-unit .tray {
+  border: 3px solid #d5e6ee;
+  border-radius: 20px;
+  background: #fff;
+  min-width: 0;
+}
+
+.level-unit .object-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px;
+}
+
+.level-unit .object-card img {
+  width: min(180px, 42vw);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.level-unit .object-name { font-size: 22px; font-weight: 700; }
+.level-unit .object-q { font-size: 18px; color: var(--text-soft); font-weight: 700; }
+
+.level-unit .drop-zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 8px;
+  border-color: var(--primary);
+  border-style: dashed;
+  background: #f3fbfd;
+  min-height: 220px;
+}
+
+.level-unit .drop-zone.is-over {
+  background: #e0f5f6;
+  border-style: solid;
+  box-shadow: inset 0 0 0 4px rgba(14, 154, 167, 0.25);
+}
+
+.level-unit .zone-label {
+  align-self: flex-start;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.level-unit .pan-weights {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  align-content: end;
+  justify-items: center;
+  padding: 6px 4% 0;
+}
+
+.level-unit .pan {
+  width: 100%;
+  height: 56px;
+  display: block;
+  margin-top: -16px;
+  object-fit: fill;
+}
+
+.level-unit .zone-hint {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-soft);
+  margin-top: 4px;
+}
+
+.level-unit .weight {
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.level-unit .weight img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.level-unit .weight.on-pan {
+  width: 100%;
+  max-width: 84px;
+  min-width: 64px;
+  min-height: 64px;
+  height: auto;
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+
+.level-unit .weight.on-pan::after {
+  content: "×";
+  position: absolute;
+  right: -4px;
+  top: -4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #8aa0a8;
+  color: #5e727a;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.level-unit .weight.ghost {
+  position: fixed;
+  z-index: 50;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  opacity: 0.92;
+  transform: translate(-50%, -60%);
+}
+
+.level-unit .bottom-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.level-unit .tray {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 14px;
+  background: #e7f7f8;
+}
+
+.level-unit .tray-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-soft);
+  line-height: 1.2;
+}
+
+.level-unit .tray-label small { font-size: 16px; }
+
+.level-unit .tray-weights { display: flex; gap: 8px; }
+
+.level-unit .counter {
+  min-width: 150px;
+  min-height: 72px;
+  padding: 6px 16px;
+  border-radius: 18px;
+  text-align: center;
+  background: #fff;
+  border: 3px solid var(--primary);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--text-soft);
+}
+
+.level-unit .counter b { font-size: 34px; color: var(--primary-ink); }
+
+.level-unit .compare-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.7fr);
+  gap: 12px;
+}
+
+.level-unit .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.level-unit .obj-card .obj {
+  width: min(140px, 70%);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.level-unit .side-tag {
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #e7f7f8;
+  color: var(--primary-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.level-unit .unit-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.level-unit .unit-line img { width: 36px; height: 36px; }
+
+.level-unit .unit-text {
+  margin-top: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--mint);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.level-unit .choice-stack {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  width: 100%;
+  overflow: visible;
+}
+
+.level-unit .choice-stack .answer {
+  width: 100%;
+  min-height: 64px;
+  flex: none;
+}
+
+@media (max-width: 680px) {
+  .level-unit .measure-work,
+  .level-unit .compare-work,
+  .level-unit .bottom-row { grid-template-columns: minmax(0, 1fr); }
+  .level-unit .choice-stack { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .level-unit .battle-scene { height: 108px; }
+  .level-unit .practice { padding: 8px 10px; gap: 8px; }
+  .level-unit .prompt { font-size: 18px; }
+  .level-unit .prompt span { font-size: 15px; }
+  .level-unit .object-card { flex-direction: row; gap: 12px; padding: 8px 10px; }
+  .level-unit .object-card img { width: 76px; }
+  .level-unit .object-text { text-align: left; }
+  .level-unit .drop-zone { min-height: 0; padding-bottom: 6px; }
+  .level-unit .pan { height: 36px; margin-top: -8px; }
+  .level-unit .zone-hint { margin-top: 0; font-size: 14px; }
+  .level-unit .tray { padding: 6px 10px; }
+  .level-unit .bottom-row { gap: 8px; margin-top: 8px; }
+  .level-unit .counter { min-height: 64px; padding: 4px 12px; }
+  .level-unit .counter b { font-size: 28px; }
+  .level-unit .weight.source { width: 64px; height: 64px; }
+  .level-unit .counter,
+  .level-unit .bottom-row .btn.orange { width: 100%; }
+  .level-unit .bottom-row .btn.orange { min-height: 64px; font-size: 22px; }
+  .level-unit .unit-line img { width: 28px; height: 28px; }
+  .level-unit .choice-stack .answer { min-height: 64px; }
+}
+
 @media (max-width: 900px) and (max-height: 720px) {
   .battle-scene { height: 108px; }
   .bal-rot { height: 100px; }

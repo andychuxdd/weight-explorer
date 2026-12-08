@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 60" width="320" height="60" preserveAspectRatio="none">
+  <!-- 第三關① 放砝碼的小盤（可選用）。透明底 -->
+  <path d="M12 10 H308 L288 50 Q286 56 276 56 H44 Q34 56 32 50 Z" fill="#D9EEF3" stroke="#0E9AA7" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="4" y="4" width="312" height="10" rx="6" fill="#0E9AA7"/>
+</svg>
