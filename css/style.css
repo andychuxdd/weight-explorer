@@ -869,7 +869,8 @@ body.level-page .topbar { flex: none; }
 .choice-stack {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
   align-items: stretch;
   gap: 10px;
   width: 100%;
@@ -1086,22 +1087,72 @@ body.level-page .topbar { flex: none; }
 .answer.is-right { background: var(--success); color: #fff; }
 .answer.is-wrong { background: var(--error); color: #fff; }
 
-@media (max-width: 800px) {
-  .work.split {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 1fr) auto;
+@media (max-width: 900px) {
+  body.level-page {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
-  .choice-stack {
+
+  body.level-page .wrap {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .battle-layout {
+    display: flex;
     flex-direction: column;
+    height: auto;
+  }
+
+  .battle-scene {
+    flex: none;
+    height: 168px;
+  }
+
+  .practice {
+    flex: none;
+    overflow: visible;
+  }
+
+  .work.split {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .work.split > * {
+    height: auto;
     width: 100%;
   }
+
+  .choice-stack {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: 100%;
+    overflow: visible;
+  }
+
   .choice-stack .answer,
   .choice-grid .answer {
     width: 100%;
+    max-width: 100%;
     min-height: 64px;
     flex: none;
-    font-size: 20px;
+    font-size: 22px;
   }
-  .bal-rot { height: 180px; }
+
+  .bal { height: auto; }
+  .bal-rot { height: 150px; }
   .bal-pan img { width: 72px; height: 64px; }
+}
+
+@media (max-width: 900px) and (max-height: 720px) {
+  .battle-scene { height: 108px; }
+  .bal-rot { height: 100px; }
+  .prompt { font-size: 20px; }
+  .prompt span { font-size: 16px; }
 }
