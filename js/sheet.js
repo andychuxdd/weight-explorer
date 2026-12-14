@@ -137,6 +137,25 @@
           appendBlank(cluster, next);
           line.appendChild(cluster);
           i += 1;
+        } else if ((part.hl || part.pick) && next && next.text === "。") {
+          var tail = el("span", "ws-tail");
+          appendPart(tail, part);
+          tail.appendChild(el("span", "ws-text", "。"));
+          line.appendChild(tail);
+          i += 1;
+        } else if (i === 0 && part.text && next && (next.hl || next.pick)) {
+          var withChoice = el("span", "ws-with");
+          withChoice.appendChild(el("span", "ws-text", part.text));
+          var choiceTail = el("span", "ws-tail");
+          appendPart(choiceTail, next);
+          if (row[i + 2] && row[i + 2].text === "。") {
+            choiceTail.appendChild(el("span", "ws-text", "。"));
+            i += 2;
+          } else {
+            i += 1;
+          }
+          withChoice.appendChild(choiceTail);
+          line.appendChild(withChoice);
         } else {
           appendPart(line, part);
         }

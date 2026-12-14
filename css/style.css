@@ -1596,16 +1596,25 @@ body.level-page .topbar { flex: none; }
 }
 
 .ws-blank {
+  appearance: none;
+  box-sizing: border-box;
   width: 96px;
+  height: 64px;
   min-height: 64px;
+  margin: 0;
+  padding: 0 2px 22px;
   border: 0;
-  border-bottom: 4px solid var(--text);
-  border-radius: 10px 10px 0 0;
-  background: #fff;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: linear-gradient(var(--text), var(--text));
+  background-repeat: no-repeat;
+  background-size: 100% 4px;
+  background-position: center bottom 18px;
   color: var(--accent);
   font: inherit;
   font-size: 28px;
   font-weight: 800;
+  line-height: 40px;
   text-align: center;
 }
 
@@ -1670,6 +1679,23 @@ body.level-page .topbar { flex: none; }
   border-color: var(--primary);
   background: transparent;
   color: var(--primary-ink);
+}
+
+.ws-with {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.ws-tail {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
 }
 
 .ws-submit { width: 100%; min-height: 64px; margin-top: 8px; }
