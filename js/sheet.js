@@ -64,26 +64,27 @@
       });
       host.appendChild(row);
     }
-    var block = el("div", "ws-lines");
-    (question.rows || []).forEach(function (row) {
-      var line = el("div", "ws-line");
-      row.forEach(function (part) {
-        if (part.icon) {
-          placeArt(line, part.icon, part.alt || "", "ws-icon" + (part.wide ? " wide" : ""));
-        } else if (part.text) {
-          line.appendChild(el("span", "ws-text", part.text));
-        } else if (part.blank) {
-          var input = document.createElement("input");
-          input.className = "ws-blank" + (part.wide ? " wide" : "");
-          input.setAttribute("inputmode", "numeric");
-          input.setAttribute("aria-label", part.label || "答案");
-          input.setAttribute("data-answer", String(part.blank));
-          input.autocomplete = "off";
-          var cluster = el("span", "ws-keep");
-          cluster.appendChild(input);
-          if (part.suffix) cluster.appendChild(el("span", "ws-text", part.suffix));
-          line.appendChild(cluster);
-        } else if (part.hl) {
+    function appendBlank(parent, part) {
+      var input = document.createElement("input");
+      input.className = "ws-blank" + (part.wide ? " wide" : "");
+      input.setAttribute("inputmode", "numeric");
+      input.setAttribute("aria-label", part.label || "答案");
+      input.setAttribute("data-answer", String(part.blank));
+      input.autocomplete = "off";
+      parent.appendChild(input);
+      if (part.suffix) parent.appendChild(el("span", "ws-text", part.suffix));
+    }
+
+    function appendPart(line, part) {
+      if (part.icon) {
+        placeArt(line, part.icon, part.alt || "", "ws-icon" + (part.wide ? " wide" : ""));
+      } else if (part.text) {
+        line.appendChild(el("span", "ws-text", part.text));
+      } else if (part.blank) {
+        var cluster = el("span", "ws-keep");
+        appendBlank(cluster, part);
+        line.appendChild(cluster);
+      } else if (part.hl) {
           var group = el("span", "ws-hl");
           group.setAttribute("role", "group");
           group.setAttribute("aria-label", "選擇重或輕");
@@ -121,7 +122,25 @@
           picks.appendChild(el("span", "ws-paren", "）"));
           line.appendChild(picks);
         }
-      });
+    }
+
+    var block = el("div", "ws-lines");
+    (question.rows || []).forEach(function (row) {
+      var line = el("div", "ws-line");
+      var i;
+      for (i = 0; i < row.length; i += 1) {
+        var part = row[i];
+        var next = row[i + 1];
+        if (part.text && next && next.blank) {
+          var cluster = el("span", "ws-keep");
+          cluster.appendChild(el("span", "ws-text", part.text));
+          appendBlank(cluster, next);
+          line.appendChild(cluster);
+          i += 1;
+        } else {
+          appendPart(line, part);
+        }
+      }
       block.appendChild(line);
     });
     if (question.hint) block.appendChild(el("p", "ws-hint", question.hint));

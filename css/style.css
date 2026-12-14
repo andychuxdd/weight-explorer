@@ -1569,9 +1569,25 @@ body.level-page .topbar { flex: none; }
 
 .ws-keep {
   display: inline-flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 6px;
   max-width: 100%;
+  min-width: 0;
+}
+
+.ws-keep .ws-text { white-space: nowrap; }
+
+.ws-keep .ws-blank {
+  width: 84px;
+  min-width: 64px;
+  flex: 0 1 96px;
+}
+
+.ws-keep .ws-blank.wide {
+  width: 112px;
+  min-width: 72px;
+  flex-basis: 120px;
 }
 
 .ws-blank {
@@ -1616,7 +1632,6 @@ body.level-page .topbar { flex: none; }
   max-width: 108px;
   min-height: 76px;
   padding: 4px 6px;
-  border-radius: 18px;
   line-height: 1.15;
   white-space: normal;
 }
@@ -1637,16 +1652,20 @@ body.level-page .topbar { flex: none; }
   min-width: 64px;
   min-height: 64px;
   padding: 0 12px;
-  border-radius: 999px;
-  border: 3px solid var(--primary);
-  background: #fff;
-  color: var(--primary-ink);
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background: transparent;
+  color: var(--text);
   font: inherit;
   font-size: 22px;
   font-weight: 800;
 }
 
-.ws-circle.is-picked { background: var(--primary); color: #fff; }
+.ws-circle.is-picked {
+  border-color: var(--primary);
+  background: transparent;
+  color: var(--primary-ink);
+}
 
 .ws-submit { width: 100%; min-height: 64px; margin-top: 8px; }
 

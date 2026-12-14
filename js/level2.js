@@ -6,21 +6,23 @@
   var ART = "assets/worksheet/";
   var HINT = "天平向下傾的一邊較重。";
 
+  function balanceQuestion(heavy, light, fig) {
+    var heavyFirst = Math.random() < 0.5;
+    var first = heavyFirst ? heavy : light;
+    var second = heavyFirst ? light : heavy;
+    var answer = heavyFirst ? "重" : "輕";
+    return {
+      lead: "觀察以下各天平，把答案圈起來。",
+      hint: HINT,
+      figs: [fig],
+      rows: [[{ text: first + " 比 " + second }, { hl: answer }, { text: "。" }]],
+      say: first + " 比 " + second + " " + answer + "。"
+    };
+  }
+
   var POOL = [
-    {
-      lead: "觀察以下各天平，把答案圈起來。",
-      hint: HINT,
-      figs: [{ src: ART + "bal-ab.svg", alt: "天平，一邊標示 A，另一邊標示 B" }],
-      rows: [[{ text: "A 比 B" }, { hl: "重" }, { text: "。" }]],
-      say: "A 比 B 重。"
-    },
-    {
-      lead: "觀察以下各天平，把答案圈起來。",
-      hint: HINT,
-      figs: [{ src: ART + "bal-cd.svg", alt: "天平，一邊標示 C，另一邊標示 D" }],
-      rows: [[{ text: "C 比 D" }, { hl: "輕" }, { text: "。" }]],
-      say: "C 比 D 輕。"
-    },
+    balanceQuestion("A", "B", { src: ART + "bal-ab.svg", alt: "天平，一邊標示 A，另一邊標示 B" }),
+    balanceQuestion("D", "C", { src: ART + "bal-cd.svg", alt: "天平，一邊標示 C，另一邊標示 D" }),
     {
       lead: "觀察以下各天平，把答案圈起來。",
       figs: [
