@@ -1700,6 +1700,33 @@ body.level-page .topbar { flex: none; }
   max-width: 100%;
 }
 
+.ws-compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  width: 100%;
+  max-width: 100%;
+  container-type: inline-size;
+}
+
+.ws-phrase,
+.ws-answer {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.ws-compare .ws-choice { order: 2; }
+.ws-compare .ws-answer { order: 3; }
+
+@container (max-width: 520px) {
+  .ws-compare .ws-answer { order: 2; }
+  .ws-compare .ws-choice { order: 3; }
+}
+
 .ws-tail {
   display: inline-flex;
   flex-wrap: nowrap;

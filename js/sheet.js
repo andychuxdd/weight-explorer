@@ -124,9 +124,51 @@
         }
     }
 
+    function compareAt(row) {
+      var index;
+      for (index = 0; index < row.length - 1; index += 1) {
+        if (row[index].hl && row[index + 1].blank) return index;
+      }
+      return -1;
+    }
+
+    function renderCompare(line, row, hi) {
+      var wrap = el("span", "ws-compare");
+      var phrase = el("span", "ws-phrase");
+      var index = 0;
+      while (index < hi) {
+        var part = row[index];
+        var next = row[index + 1];
+        if (part.text && next && next.blank && index + 1 < hi) {
+          var cluster = el("span", "ws-keep");
+          cluster.appendChild(el("span", "ws-text", part.text));
+          appendBlank(cluster, next);
+          phrase.appendChild(cluster);
+          index += 2;
+        } else {
+          appendPart(phrase, part);
+          index += 1;
+        }
+      }
+      var answer = el("span", "ws-answer");
+      appendBlank(answer, row[hi + 1]);
+      var choice = el("span", "ws-choice");
+      appendPart(choice, row[hi]);
+      wrap.appendChild(phrase);
+      wrap.appendChild(choice);
+      wrap.appendChild(answer);
+      line.appendChild(wrap);
+    }
+
     var block = el("div", "ws-lines");
     (question.rows || []).forEach(function (row) {
       var line = el("div", "ws-line");
+      var compareIndex = compareAt(row);
+      if (compareIndex >= 0) {
+        renderCompare(line, row, compareIndex);
+        block.appendChild(line);
+        return;
+      }
       var i;
       for (i = 0; i < row.length; i += 1) {
         var part = row[i];
