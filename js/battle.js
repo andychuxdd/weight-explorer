@@ -1,11 +1,11 @@
 (function (root) {
   "use strict";
 
-  var HP_MAX = 5;
   var VFX_MS = 1200;
   var HIT_AT = 650;
 
   function create(opts) {
+    var HP_MAX = opts.hp || 5;
     var total = opts.total;
     var bossSrc = opts.bossSrc;
     var bossPoses = opts.bossPoses || null;

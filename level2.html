@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#E8F6FC">
   <title>第二關｜用天平比較｜重量探險</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=20261208c">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="level-page">
   <div class="wrap">
     <header class="topbar">
       <a class="nav-link" href="index.html">主頁</a>
-      <div class="topbar-title">第二關<span>用天平比較</span></div>
+      <div class="topbar-title">第二關<span>天平</span></div>
       <span class="spacer"></span>
       <button type="button" class="sound-btn" data-sound-toggle aria-pressed="false">
         <span data-sound-label>音效開</span>
@@ -51,30 +51,9 @@
         <div id="battle-shot" class="shot" aria-hidden="true"></div>
       </section>
 
-      <section class="practice" aria-labelledby="prompt-title">
-        <h2 class="prompt" id="prompt-title">看天平：哪一邊向下，就較重。<span>物件要放在碟的中間。</span></h2>
-        <div class="work split">
-          <div class="bal" id="bal" data-tilt="0">
-            <div class="bal-rot">
-              <div class="bal-beam" aria-hidden="true"></div>
-              <div class="bal-pivot" aria-hidden="true"></div>
-              <div class="bal-pan left" id="pan-left">
-                <img id="img-left" alt="" data-object="">
-                <span id="name-left"></span>
-              </div>
-              <div class="bal-pan right" id="pan-right">
-                <img id="img-right" alt="" data-object="">
-                <span id="name-right"></span>
-              </div>
-            </div>
-            <div class="bal-stand" aria-hidden="true"></div>
-          </div>
-          <div class="choice-stack" id="choices">
-            <button type="button" class="btn teal answer" data-choice="left">左邊較重</button>
-            <button type="button" class="btn sand answer" data-choice="same">一樣重</button>
-            <button type="button" class="btn orange answer" data-choice="right">右邊較重</button>
-          </div>
-        </div>
+      <section class="practice" aria-labelledby="play">
+        <div id="play"></div>
+        <button type="button" class="btn orange ws-submit" id="ws-submit">確定</button>
       </section>
     </div>
   </div>
@@ -87,9 +66,10 @@
       <div class="sheet-actions" id="sheet-actions"></div>
     </div>
   </div>
-  <script src="js/sfx.js?v=20261208c"></script>
-  <script src="js/hero.js?v=20261208c"></script>
-  <script src="js/battle.js?v=20261208c"></script>
-  <script src="js/level2.js?v=20261208c"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/sheet.js"></script>
+  <script src="js/level2.js"></script>
 </body>
 </html>

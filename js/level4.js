@@ -2,73 +2,85 @@
   "use strict";
 
   if (!window.Hero || Hero.require("level4.html")) return;
-  if (!window.DialMap) return;
 
-  var READS = [
-    { kind: "readg", grams: 0, options: ["0 g", "50 g", "100 g", "200 g"], answer: "0 g", say: "指針指著 0 g。" },
-    { kind: "readg", grams: 200, options: ["200 g", "100 g", "250 g", "400 g"], answer: "200 g", say: "指針指著 200 g，也就是 0.2 kg。" },
-    { kind: "readg", grams: 400, options: ["400 g", "300 g", "450 g", "500 g"], answer: "400 g", say: "指針指著 400 g，也就是 0.4 kg。" },
-    { kind: "readg", grams: 550, options: ["550 g", "500 g", "600 g", "450 g"], answer: "550 g", say: "指針指著 550 g，也就是 0.55 kg。" },
-    { kind: "readg", grams: 800, options: ["800 g", "600 g", "700 g", "900 g"], answer: "800 g", say: "指針指著 800 g，也就是 0.8 kg。" },
-    { kind: "readg", grams: 1000, options: ["1000 g", "800 g", "900 g", "1.2 kg"], answer: "1000 g", say: "指針指著 1000 g，也就是 1 kg。" }
-  ];
+  var SCALE = "assets/objects/worksheet-scales/";
 
-  var CONVERTS = [
+  function read(fig, alt, cap, lead, rows, say) {
+    return { lead: lead, figs: [{ src: SCALE + fig, alt: alt, cap: cap }], rows: rows, say: say };
+  }
+
+  var LOCKED = read(
+    "gram-1000g-300g.png",
+    "0 至 1000 g 的磅，托盤是郵票，指針指著 300 g",
+    "郵票",
+    "依圖意把答案填在橫線上。",
+    [
+      [{ text: "郵票重" }, { blank: "300", suffix: "克，" }],
+      [{ text: "朱古力重" }, { blank: "190", suffix: "克。" }],
+      [{ text: "朱古力比郵票" }, { hl: "輕" }, { blank: "110", suffix: "克。" }]
+    ],
+    "郵票重 300 克，朱古力重 190 克。朱古力比郵票輕 110 克。"
+  );
+  LOCKED.figs.push({ src: SCALE + "digital-190g.png", alt: "電子磅顯示 190 g", cap: "朱古力" });
+
+  var POOL = [
+    LOCKED,
+    read("gram-600g-320g.png", "0 至 600 g 的磅，指針指著 320 g", "15 個小蛋糕", "依圖意把答案填在橫線上。", [[{ text: "15 個小蛋糕重" }, { blank: "320", suffix: "g。" }]], "15 個小蛋糕重 320 g。"),
+    read("gram-500g-240g.png", "0 至 500 g 的磅，指針指著 240 g", "芒果", "依圖意把答案填在橫線上。", [[{ text: "芒果重" }, { blank: "240", suffix: "g。" }]], "芒果重 240 g。"),
+    read("kg-6kg-2kg.png", "標示 6 kg 的廚房磅，指針指著 2 kg", "麵粉", "依圖意把答案填在橫線上。", [[{ text: "麵粉重" }, { blank: "2", suffix: "公斤。" }]], "麵粉重 2 公斤。"),
+    read("kg-10kg-1kg.png", "0 至 10 kg 的磅，指針指著 1 kg", "煲", "依圖意把答案填在橫線上。", [[{ text: "煲重" }, { blank: "1", suffix: "kg。" }]], "煲重 1 kg。"),
     {
-      kind: "convert",
-      prompt: "1.4 kg 等於下列哪一項？",
-      hint: "1 kg = 1000 g。",
-      options: ["1 kg 400 g", "1 kg 40 g", "14 kg", "1 kg 4 g"],
-      answer: "1 kg 400 g",
-      say: "1.4 kg = 1 kg 400 g。0.4 kg = 400 g。"
+      lead: "依包裝上的標示填寫。米的包裝標示 5 kg。",
+      rows: [[{ text: "米重" }, { blank: "5", suffix: "公斤。" }]],
+      say: "米重 5 公斤。"
     },
     {
-      kind: "convert",
-      prompt: "2.5 kg 等於下列哪一項？",
-      hint: "1 kg = 1000 g。",
-      options: ["2 kg 500 g", "2 kg 50 g", "25 kg", "2 kg 5 g"],
-      answer: "2 kg 500 g",
-      say: "2.5 kg = 2 kg 500 g。0.5 kg = 500 g。"
+      lead: "看看以下各天平，把答案填在橫線上。小鳥和 100 g、50 g、10 g 的砝碼平衡。機械人和 100 g、20 g 的砝碼平衡。",
+      rows: [
+        [{ text: "小鳥重" }, { blank: "160", suffix: "g。" }],
+        [{ text: "機械人重" }, { blank: "120", suffix: "g。" }],
+        [{ text: "機械人比小鳥" }, { hl: "輕" }, { blank: "40", suffix: "g。" }]
+      ],
+      say: "小鳥重 160 g，機械人重 120 g。機械人比小鳥輕 40 g。"
     },
     {
-      kind: "convert",
-      prompt: "3.2 kg 等於下列哪一項？",
-      hint: "1 kg = 1000 g。",
-      options: ["3 kg 200 g", "3 kg 20 g", "32 kg", "3 kg 2 g"],
-      answer: "3 kg 200 g",
-      say: "3.2 kg = 3 kg 200 g。0.2 kg = 200 g。"
+      lead: "看看以下各天平，把答案填在橫線上。匙和兩個 100 g 砝碼平衡。叉和 50 g、2 g 的砝碼平衡。",
+      rows: [
+        [{ text: "匙重" }, { blank: "200", suffix: "克。" }],
+        [{ text: "叉重" }, { blank: "52", suffix: "克。" }],
+        [{ text: "叉比匙" }, { hl: "輕" }, { blank: "148", suffix: "克。" }]
+      ],
+      say: "匙重 200 克，叉重 52 克。叉比匙輕 148 克。"
+    },
+    read("bath-32kg.png", "浴室磅，中線在 32 kg", "浴室磅", "依圖意把答案填在橫線上。", [[{ text: "重" }, { blank: "32", suffix: "kg。" }]], "重 32 kg。"),
+    {
+      lead: "依圖意把答案填在橫線上。",
+      figs: [
+        { src: SCALE + "bath-36kg.png", alt: "浴室磅，中線在 36 kg", cap: "佩如" },
+        { src: SCALE + "bath-41kg.png", alt: "浴室磅，中線在 41 kg", cap: "子杰" }
+      ],
+      rows: [
+        [{ text: "佩如重" }, { blank: "36", suffix: "公斤。" }],
+        [{ text: "子杰重" }, { blank: "41", suffix: "公斤，比佩如" }, { hl: "重" }, { blank: "5", suffix: "公斤。" }]
+      ],
+      say: "佩如重 36 公斤。子杰重 41 公斤，比佩如重 5 公斤。"
     },
     {
-      kind: "convert",
-      prompt: "1 kg 200 g 等於多少 g？",
-      hint: "1 kg = 1000 g。",
-      options: ["1200 g", "1020 g", "200 g", "2200 g"],
-      answer: "1200 g",
-      say: "1 kg 200 g = 1000 g + 200 g = 1200 g。"
-    },
-    {
-      kind: "convert",
-      prompt: "800 g 等於多少 kg？",
-      hint: "1 kg = 1000 g。",
-      options: ["0.8 kg", "0.08 kg", "8 kg", "80 g"],
-      answer: "0.8 kg",
-      say: "800 g = 0.8 kg。因為 1000 g = 1 kg。"
+      lead: "把答案填在橫線上。1 kg 即 1000 g。",
+      rows: [
+        [{ text: "3 公斤 ＝" }, { blank: "3000", wide: true, suffix: "克。" }],
+        [{ text: "2 公斤 400 克 ＝" }, { blank: "2400", wide: true, suffix: "克。" }],
+        [{ text: "6 kg 8 g ＝" }, { blank: "6008", wide: true, suffix: "g。" }],
+        [{ text: "30 kg 17 g ＝" }, { blank: "30017", wide: true, suffix: "g。" }]
+      ],
+      say: "3 公斤 = 3000 克。2 公斤 400 克 = 2400 克。6 kg 8 g = 6008 g。30 kg 17 g = 30017 g。"
     }
   ];
 
-  function buildSession() {
-    var fifty = READS.filter(function (round) { return round.grams === 550; })[0];
-    var otherReads = shuffle(READS.filter(function (round) { return round.grams !== 550; })).slice(0, 1);
-    var extra = shuffle(CONVERTS.slice(1)).slice(0, 2);
-    return shuffle(otherReads.concat([fifty, CONVERTS[0]], extra));
-  }
-
-  var prompt = document.getElementById("prompt-title");
-  var panel = document.getElementById("dial-panel");
-  var dial = document.getElementById("dial");
-  var choices = document.getElementById("choices");
-  var current = null;
-  var roundCursor = 0;
+  var host = document.getElementById("play");
+  var submit = document.getElementById("ws-submit");
+  var cursor = 0;
+  var rounds = [];
   var battle;
 
   function shuffle(list) {
@@ -83,103 +95,36 @@
     return copy;
   }
 
-  function clearDial() {
-    dial.removeAttribute("src");
-    dial.removeAttribute("data-kg");
-    dial.removeAttribute("data-grams");
-    panel.hidden = true;
-  }
-
-  function showRound() {
-    var round = ROUNDS[roundCursor];
-    roundCursor += 1;
-    battle.showPill();
-    choices.innerHTML = "";
-    current = null;
-    if (round.kind === "readg") {
-      var errors = DialMap.auditGrams(round.grams);
-      var file = DialMap.srcGrams(round.grams);
-      if (errors.length || !file || round.options.indexOf(round.answer) < 0) {
-        clearDial();
-        prompt.innerHTML = "這一題的刻度未能核對。<span>不會顯示不正確的磅秤。</span>";
-        return;
-      }
-      prompt.innerHTML = "請讀出指針所指的重量。<span>這個磅秤由 0 g 到 1 kg。</span>";
-      panel.hidden = false;
-      dial.alt = "0 至 1 kg 的整圓磅秤。指針指向 " + round.grams + " g。";
-      dial.src = file;
-      dial.setAttribute("data-grams", String(round.grams));
-      current = round;
-    } else if (round.kind === "read") {
-      var kgErrors = DialMap.audit(round.kg, round.answer);
-      var kgFile = DialMap.src(round.kg);
-      if (kgErrors.length || !kgFile || round.options.indexOf(round.answer) < 0) {
-        clearDial();
-        prompt.innerHTML = "這一題的刻度未能核對。<span>不會顯示不正確的磅秤。</span>";
-        return;
-      }
-      prompt.innerHTML = "請讀出指針所指的重量。<span>這個磅秤的單位是 kg，圖只對準整數公斤。</span>";
-      panel.hidden = false;
-      dial.alt = "整圓磅秤，0 kg 至 5 kg。指針指向 " + round.kg + " kg。";
-      dial.src = kgFile;
-      dial.setAttribute("data-kg", String(round.kg));
-      current = round;
-    } else {
-      clearDial();
-      prompt.innerHTML = round.prompt + "<span>" + round.hint + "</span>";
-      current = round;
-    }
-    shuffle(round.options).forEach(function (label) {
-      var button = document.createElement("button");
-      button.type = "button";
-      button.className = "btn sand answer";
-      button.setAttribute("data-choice", label);
-      button.textContent = label;
-      choices.appendChild(button);
-    });
-  }
-
-  choices.addEventListener("click", function (event) {
-    var button = event.target.closest("[data-choice]");
-    if (!button || button.disabled || battle.busy() || !current) return;
-    var picked = button.getAttribute("data-choice");
-    var correct = picked === current.answer;
-    if (current.kind === "readg") {
-      var shownG = dial.getAttribute("src") || "";
-      var expectG = DialMap.srcGrams(current.grams);
-      if (shownG !== expectG || dial.getAttribute("data-grams") !== String(current.grams)) return;
-    } else if (current.kind === "read") {
-      var shown = dial.getAttribute("src") || "";
-      var expect = DialMap.src(current.kg);
-      if (shown !== expect || dial.getAttribute("data-kg") !== String(current.kg)) return;
-    } else if (dial.getAttribute("src")) {
-      return;
-    }
-    choices.querySelectorAll("[data-choice]").forEach(function (el) {
-      el.disabled = true;
-      var value = el.getAttribute("data-choice");
-      if (value === current.answer) el.classList.add("is-right");
-      if (value === picked) {
-        el.classList.add("is-picked");
-        if (!correct) el.classList.add("is-wrong");
-      }
-    });
-    battle.grade(correct, current.say);
-  });
-
-  var ROUNDS = buildSession();
+  rounds = shuffle(POOL);
   battle = Battle.create({
-    total: ROUNDS.length,
+    total: rounds.length,
+    hp: rounds.length,
     bossSrc: "assets/battle/boss-scale-idle.png",
     bossPoses: {
       idle: "assets/battle/boss-scale-idle.png",
       attack: "assets/battle/boss-scale-attack.png",
       hit: "assets/battle/boss-scale-hit.png"
     },
-    winExtra: "你已讀對公斤和克。",
+    winExtra: "你已讀對克和公斤。",
     loseExtra: "請再看一次刻度，然後重新挑戰。",
-    onNext: function () { showRound(); }
+    onNext: show
   });
 
-  showRound();
+  function show() {
+    battle.showPill();
+    Sheet.show(host, rounds[cursor]);
+    cursor += 1;
+  }
+
+  submit.addEventListener("click", function () {
+    if (battle.busy()) return;
+    var result = Sheet.grade(host);
+    if (result.empty) {
+      battle.note("請先填寫或圈選答案，再按確定。");
+      return;
+    }
+    battle.grade(result.ok, rounds[cursor - 1].say);
+  });
+
+  show();
 })();
