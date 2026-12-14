@@ -305,6 +305,11 @@ h1, h2, h3, p { margin: 0; }
 
 .btn.wide { width: 100%; }
 
+.level-card .btn.wide {
+  width: auto;
+  align-self: stretch;
+}
+
 .btn:disabled {
   background: #d5e6ee;
   color: #5c7480;
