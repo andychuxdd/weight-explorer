@@ -8,20 +8,57 @@
     return node;
   }
 
+  function isSvg(src) {
+    return /\.svg(\?|$)/.test(src || "");
+  }
+
+  function placeArt(parent, src, alt, className) {
+    if (isSvg(src)) {
+      var slot = document.createElement("span");
+      slot.className = className || "ws-svg";
+      parent.appendChild(slot);
+      fetch(src).then(function (res) { return res.text(); }).then(function (text) {
+        slot.innerHTML = text;
+        var svg = slot.querySelector("svg");
+        if (!svg) return;
+        svg.setAttribute("role", "img");
+        svg.setAttribute("focusable", "false");
+        if (alt) svg.setAttribute("aria-label", alt);
+      }).catch(function () {
+        slot.textContent = alt || "";
+      });
+      return slot;
+    }
+    var img = document.createElement("img");
+    if (className) img.className = className;
+    img.src = src;
+    img.alt = alt || "";
+    parent.appendChild(img);
+    return img;
+  }
+
   function show(host, question) {
     host.innerHTML = "";
     if (question.lead) {
       var lead = el("p", "ws-lead", question.lead);
       host.appendChild(lead);
     }
+    if (question.pair && question.pair.length) {
+      var pair = el("div", "ws-pair");
+      question.pair.forEach(function (item) {
+        var card = el("article", "ws-obj");
+        if (item.side) card.appendChild(el("span", "ws-side", item.side));
+        placeArt(card, item.src, item.alt || "", "ws-obj-art");
+        if (item.name) card.appendChild(el("p", "ws-obj-name", item.name));
+        pair.appendChild(card);
+      });
+      host.appendChild(pair);
+    }
     if (question.figs && question.figs.length) {
-      var row = el("div", "ws-figs");
+      var row = el("div", "ws-figs" + (question.figStack === "stack" ? " is-stack" : ""));
       question.figs.forEach(function (fig) {
         var wrap = el("figure", "ws-fig");
-        var img = document.createElement("img");
-        img.src = fig.src;
-        img.alt = fig.alt || "";
-        wrap.appendChild(img);
+        placeArt(wrap, fig.src, fig.alt || "", "ws-fig-art");
         if (fig.cap) wrap.appendChild(el("figcaption", "ws-cap", fig.cap));
         row.appendChild(wrap);
       });
@@ -31,7 +68,9 @@
     (question.rows || []).forEach(function (row) {
       var line = el("div", "ws-line");
       row.forEach(function (part) {
-        if (part.text) {
+        if (part.icon) {
+          placeArt(line, part.icon, part.alt || "", "ws-icon" + (part.wide ? " wide" : ""));
+        } else if (part.text) {
           line.appendChild(el("span", "ws-text", part.text));
         } else if (part.blank) {
           var input = document.createElement("input");
@@ -40,8 +79,10 @@
           input.setAttribute("aria-label", part.label || "答案");
           input.setAttribute("data-answer", String(part.blank));
           input.autocomplete = "off";
-          line.appendChild(input);
-          if (part.suffix) line.appendChild(el("span", "ws-text", part.suffix));
+          var cluster = el("span", "ws-keep");
+          cluster.appendChild(input);
+          if (part.suffix) cluster.appendChild(el("span", "ws-text", part.suffix));
+          line.appendChild(cluster);
         } else if (part.hl) {
           var group = el("span", "ws-hl");
           group.setAttribute("role", "group");
@@ -65,9 +106,16 @@
           picks.appendChild(el("span", "ws-paren", "（"));
           part.pick.forEach(function (word, index) {
             if (index) picks.appendChild(el("span", "ws-slash", "／"));
-            var button = el("button", "ws-circle", word);
+            var label = typeof word === "string" ? word : word.label;
+            var button = el("button", "ws-circle" + (word.icon ? " has-icon" : ""));
             button.type = "button";
-            button.setAttribute("data-choice", word);
+            if (word.icon) {
+              placeArt(button, word.icon, "", "ws-pick-art");
+              button.appendChild(el("span", "ws-pick-label", label));
+            } else {
+              button.textContent = label;
+            }
+            button.setAttribute("data-choice", label);
             picks.appendChild(button);
           });
           picks.appendChild(el("span", "ws-paren", "）"));
@@ -76,6 +124,7 @@
       });
       block.appendChild(line);
     });
+    if (question.hint) block.appendChild(el("p", "ws-hint", question.hint));
     host.appendChild(block);
     host.onclick = function (event) {
       var button = event.target.closest(".ws-circle");

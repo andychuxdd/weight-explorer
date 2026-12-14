@@ -3,15 +3,38 @@
 
   if (!window.Hero || Hero.require("level1.html")) return;
 
+  var ART = "assets/worksheet/";
+  var APPLE = "assets/objects/apple.png";
+
   var POOL = [
     {
       lead: "比較以下各組物件的重量，把答案圈起來。",
-      rows: [[{ text: "草莓比蘋果" }, { hl: "輕" }, { text: "。" }]],
+      pair: [
+        { src: ART + "strawberry.svg", alt: "草莓", name: "草莓", side: "左邊" },
+        { src: APPLE, alt: "蘋果", name: "蘋果", side: "右邊" }
+      ],
+      rows: [[
+        { icon: ART + "strawberry.svg", alt: "草莓" },
+        { text: "比" },
+        { icon: APPLE, alt: "蘋果" },
+        { hl: "輕" },
+        { text: "。" }
+      ]],
       say: "草莓比蘋果輕。"
     },
     {
       lead: "比較以下各組物件的重量，把答案圈起來。",
-      rows: [[{ text: "碗裝麵比一包餅乾" }, { hl: "重" }, { text: "。" }]],
+      pair: [
+        { src: ART + "noodle.svg", alt: "碗裝麵", name: "碗裝麵", side: "左邊" },
+        { src: ART + "biscuit.svg", alt: "一包餅乾", name: "一包餅乾", side: "右邊" }
+      ],
+      rows: [[
+        { icon: ART + "noodle.svg", alt: "碗裝麵" },
+        { text: "比" },
+        { icon: ART + "biscuit.svg", alt: "一包餅乾" },
+        { hl: "重" },
+        { text: "。" }
+      ]],
       say: "碗裝麵比一包餅乾重。"
     }
   ];

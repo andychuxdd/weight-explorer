@@ -3,20 +3,32 @@
 
   if (!window.Hero || Hero.require("level2.html")) return;
 
+  var ART = "assets/worksheet/";
+  var HINT = "天平向下傾的一邊較重。";
+
   var POOL = [
     {
-      lead: "觀察以下各天平，把答案圈起來。A 那邊向下。天平向下傾的一邊較重。",
+      lead: "觀察以下各天平，把答案圈起來。",
+      hint: HINT,
+      figs: [{ src: ART + "bal-ab.svg", alt: "天平，一邊標示 A，另一邊標示 B" }],
       rows: [[{ text: "A 比 B" }, { hl: "重" }, { text: "。" }]],
-      say: "A 那邊向下，所以 A 比 B 重。"
+      say: "A 比 B 重。"
     },
     {
-      lead: "觀察以下各天平，把答案圈起來。C 那邊向上。天平向下傾的一邊較重。",
+      lead: "觀察以下各天平，把答案圈起來。",
+      hint: HINT,
+      figs: [{ src: ART + "bal-cd.svg", alt: "天平，一邊標示 C，另一邊標示 D" }],
       rows: [[{ text: "C 比 D" }, { hl: "輕" }, { text: "。" }]],
-      say: "C 那邊向上，所以 C 比 D 輕。"
+      say: "C 比 D 輕。"
     },
     {
-      lead: "比較 E、F 和 G。左天平 E 向上、F 向下，所以 F 比 E 重。右天平 G 向上、E 向下，所以 E 比 G 重。",
+      lead: "觀察以下各天平，把答案圈起來。",
+      figs: [
+        { src: ART + "bal-ef.svg", alt: "天平，一邊標示 E，另一邊標示 F" },
+        { src: ART + "bal-ge.svg", alt: "天平，一邊標示 G，另一邊標示 E" }
+      ],
       rows: [
+        [{ text: "比較 E、F 和 G 三件物件的重量。" }],
         [{ text: "最輕的是" }, { pick: ["E", "F", "G"], answer: "G" }, { text: "。" }],
         [{ text: "最重的是" }, { pick: ["E", "F", "G"], answer: "F" }, { text: "。" }]
       ],

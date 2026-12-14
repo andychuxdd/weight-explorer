@@ -30,25 +30,50 @@
     read("kg-6kg-2kg.png", "標示 6 kg 的廚房磅，指針指著 2 kg", "麵粉", "依圖意把答案填在橫線上。", [[{ text: "麵粉重" }, { blank: "2", suffix: "公斤。" }]], "麵粉重 2 公斤。"),
     read("kg-10kg-1kg.png", "0 至 10 kg 的磅，指針指著 1 kg", "煲", "依圖意把答案填在橫線上。", [[{ text: "煲重" }, { blank: "1", suffix: "kg。" }]], "煲重 1 kg。"),
     {
-      lead: "依包裝上的標示填寫。米的包裝標示 5 kg。",
+      lead: "依圖意把答案填在橫線上。",
+      figs: [{ src: "assets/worksheet/rice-5kg.svg", alt: "一袋米" }],
       rows: [[{ text: "米重" }, { blank: "5", suffix: "公斤。" }]],
       say: "米重 5 公斤。"
     },
     {
-      lead: "看看以下各天平，把答案填在橫線上。小鳥和 100 g、50 g、10 g 的砝碼平衡。機械人和 100 g、20 g 的砝碼平衡。",
+      lead: "看看以下各天平，把答案填在橫線上。",
+      figStack: "stack",
+      figs: [
+        { src: "assets/worksheet/bal-bird.svg", alt: "天平，一邊是小鳥，另一邊是砝碼" },
+        { src: "assets/worksheet/bal-robot.svg", alt: "天平，一邊是機械人，另一邊是砝碼" }
+      ],
       rows: [
-        [{ text: "小鳥重" }, { blank: "160", suffix: "g。" }],
-        [{ text: "機械人重" }, { blank: "120", suffix: "g。" }],
-        [{ text: "機械人比小鳥" }, { hl: "輕" }, { blank: "40", suffix: "g。" }]
+        [{ icon: "assets/worksheet/bird.svg", alt: "小鳥" }, { text: "小鳥重" }, { blank: "160", suffix: "g。" }],
+        [{ icon: "assets/worksheet/robot.svg", alt: "機械人" }, { text: "機械人重" }, { blank: "120", suffix: "g。" }],
+        [
+          { icon: "assets/worksheet/robot.svg", alt: "機械人" },
+          { text: "機械人比" },
+          { icon: "assets/worksheet/bird.svg", alt: "小鳥" },
+          { text: "小鳥" },
+          { hl: "輕" },
+          { blank: "40", suffix: "g。" }
+        ]
       ],
       say: "小鳥重 160 g，機械人重 120 g。機械人比小鳥輕 40 g。"
     },
     {
-      lead: "看看以下各天平，把答案填在橫線上。匙和兩個 100 g 砝碼平衡。叉和 50 g、2 g 的砝碼平衡。",
+      lead: "看看以下各天平，把答案填在橫線上。",
+      figStack: "stack",
+      figs: [
+        { src: "assets/worksheet/bal-spoon.svg", alt: "天平，一邊是匙，另一邊是砝碼" },
+        { src: "assets/worksheet/bal-fork.svg", alt: "天平，一邊是叉，另一邊是砝碼" }
+      ],
       rows: [
-        [{ text: "匙重" }, { blank: "200", suffix: "克。" }],
-        [{ text: "叉重" }, { blank: "52", suffix: "克。" }],
-        [{ text: "叉比匙" }, { hl: "輕" }, { blank: "148", suffix: "克。" }]
+        [{ icon: "assets/worksheet/spoon.svg", alt: "匙" }, { text: "匙重" }, { blank: "200", suffix: "克。" }],
+        [{ icon: "assets/worksheet/fork.svg", alt: "叉" }, { text: "叉重" }, { blank: "52", suffix: "克。" }],
+        [
+          { icon: "assets/worksheet/fork.svg", alt: "叉" },
+          { text: "叉比" },
+          { icon: "assets/worksheet/spoon.svg", alt: "匙" },
+          { text: "匙" },
+          { hl: "輕" },
+          { blank: "148", suffix: "克。" }
+        ]
       ],
       say: "匙重 200 克，叉重 52 克。叉比匙輕 148 克。"
     },
