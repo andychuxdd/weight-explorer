@@ -137,6 +137,14 @@
           appendBlank(cluster, next);
           line.appendChild(cluster);
           i += 1;
+        } else if (part.hl && next && next.blank) {
+          var joined = el("span", "ws-tail");
+          appendPart(joined, part);
+          var blankKeep = el("span", "ws-keep");
+          appendBlank(blankKeep, next);
+          joined.appendChild(blankKeep);
+          line.appendChild(joined);
+          i += 1;
         } else if ((part.hl || part.pick) && next && next.text === "。") {
           var tail = el("span", "ws-tail");
           appendPart(tail, part);
@@ -148,12 +156,17 @@
           withChoice.appendChild(el("span", "ws-text", part.text));
           var choiceTail = el("span", "ws-tail");
           appendPart(choiceTail, next);
+          var consumed = 1;
           if (row[i + 2] && row[i + 2].text === "。") {
             choiceTail.appendChild(el("span", "ws-text", "。"));
-            i += 2;
-          } else {
-            i += 1;
+            consumed = 2;
+          } else if (row[i + 2] && row[i + 2].blank) {
+            var phraseBlank = el("span", "ws-keep");
+            appendBlank(phraseBlank, row[i + 2]);
+            choiceTail.appendChild(phraseBlank);
+            consumed = 2;
           }
+          i += consumed;
           withChoice.appendChild(choiceTail);
           line.appendChild(withChoice);
         } else {

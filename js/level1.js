@@ -25,7 +25,6 @@
         { icon: picked.first.icon, alt: picked.first.name },
         { text: picked.first.name + "比" },
         { icon: picked.second.icon, alt: picked.second.name },
-        { text: picked.second.name },
         { hl: picked.answer },
         { text: "。" }
       ]],
