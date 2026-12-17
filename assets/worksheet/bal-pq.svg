@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" role="img" aria-label="天平，一邊標示 P，另一邊標示 Q">
+<line x1="160.0" y1="70" x2="160.0" y2="204" stroke="#6B7A82" stroke-width="10"/>
+<path d="M116.0 218 L204.0 218 L190.0 202 L130.0 202 Z" fill="#8C9AA1" stroke="#3E4C53" stroke-width="3"/>
+<line x1="44.800000000000004" y1="48" x2="275.2" y2="92" stroke="#6B7A82" stroke-width="9" stroke-linecap="round"/>
+<circle cx="160.0" cy="70" r="9" fill="#F2C14E" stroke="#3E4C53" stroke-width="3"/>
+<line x1="44.800000000000004" y1="48" x2="10.800000000000004" y2="126" stroke="#56646B" stroke-width="2.5"/>
+<line x1="44.800000000000004" y1="48" x2="78.80000000000001" y2="126" stroke="#56646B" stroke-width="2.5"/>
+<g transform="translate(44.800000000000004 126)"><path d="M-32 -8 L-28 -24 L-12 -34 L14 -34 L26 -20 L34 -16 L34 -8 Z" fill="#5DAE5A" stroke="#2F6B2E" stroke-width="3" stroke-linejoin="round"/><rect x="-10" y="-30" width="18" height="10" rx="2" fill="#E8F6FC" stroke="#2F6B2E" stroke-width="2"/><circle cx="-18" cy="-6" r="8" fill="#3E4C53" stroke="#163A45" stroke-width="2"/><circle cx="-18" cy="-6" r="3" fill="#EAF6FB"/><circle cx="18" cy="-6" r="8" fill="#3E4C53" stroke="#163A45" stroke-width="2"/><circle cx="18" cy="-6" r="3" fill="#EAF6FB"/></g>
+<ellipse cx="44.800000000000004" cy="128" rx="46" ry="8" fill="#C9D3D8" stroke="#3E4C53" stroke-width="3"/>
+<text x="44.800000000000004" y="160" text-anchor="middle" font-size="24" font-weight="800" fill="#0A6B74">P</text>
+<line x1="275.2" y1="92" x2="241.2" y2="170" stroke="#56646B" stroke-width="2.5"/>
+<line x1="275.2" y1="92" x2="309.2" y2="170" stroke="#56646B" stroke-width="2.5"/>
+<g transform="translate(275.2 170)"><path d="M-30 -4 L26 -4 L34 -18 L-22 -18 Z" fill="#FFF9F2" stroke="#3E4C53" stroke-width="2.5"/><path d="M-30 -4 L-30 -24 L26 -24 L26 -4 Z" fill="#E85D4C" stroke="#8E221C" stroke-width="3"/><path d="M-30 -24 L-22 -38 L34 -38 L26 -24 Z" fill="#F2796B" stroke="#8E221C" stroke-width="3"/><path d="M26 -24 L34 -38 L34 -18 L26 -4 Z" fill="#F7F1E1" stroke="#3E4C53" stroke-width="2.5"/></g>
+<ellipse cx="275.2" cy="172" rx="46" ry="8" fill="#C9D3D8" stroke="#3E4C53" stroke-width="3"/>
+<text x="275.2" y="204" text-anchor="middle" font-size="24" font-weight="800" fill="#0A6B74">Q</text>
+</svg>

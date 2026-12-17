@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#E8F6FC">
+  <title>雙人對戰｜重量探險</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261218duel6">
+</head>
+<body class="level-page duel-page">
+  <div class="wrap">
+    <header class="topbar">
+      <a class="nav-link" href="index.html">主頁</a>
+      <div class="topbar-title">雙人對戰<span>同一部 iPad，左右同時作答</span></div>
+      <span class="spacer"></span>
+      <button type="button" class="sound-btn" data-sound-toggle aria-pressed="false">
+        <span data-sound-label>音效開</span>
+      </button>
+    </header>
+
+    <div class="battle-layout duel-layout">
+      <section class="battle-scene duel-scene" id="duel-scene" aria-label="雙人對戰場面">
+        <div class="duo">
+          <article class="fighter-card is-turn" id="p1-card">
+            <p class="who" id="p1-label">玩家一　未選擇</p>
+            <div class="sprite-wrap">
+              <img id="duel-left" class="player duel-left" alt="玩家一" src="assets/battle/player-boy-idle.png">
+            </div>
+            <div class="hp-line">
+              <span class="hp-text" id="p1-hp-text">HP 5/5</span>
+              <div class="hp-track" id="p1-meter" role="meter" aria-label="玩家一體力" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5">
+                <div class="hp-fill player" id="p1-hp-fill"></div>
+              </div>
+            </div>
+          </article>
+
+          <p class="round-pill" id="battle-banner">請兩位玩家選擇主角</p>
+
+          <article class="fighter-card boss is-turn" id="p2-card">
+            <p class="who" id="p2-label">玩家二　未選擇</p>
+            <div class="sprite-wrap">
+              <img id="duel-right" class="duel-right" alt="玩家二" src="assets/battle/player-girl-idle.png">
+            </div>
+            <div class="hp-line">
+              <span class="hp-text" id="p2-hp-text">HP 5/5</span>
+              <div class="hp-track" id="p2-meter" role="meter" aria-label="玩家二體力" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5">
+                <div class="hp-fill player" id="p2-hp-fill"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="practice duel-stage" id="duel-setup" aria-label="選擇對戰主角">
+        <div class="duel-setup-grid">
+          <div class="duel-setup-col">
+            <h2 class="duel-setup-title" id="setup-p1">玩家一：選擇校服探險家</h2>
+            <div class="duel-hero-row">
+              <button type="button" class="pick-card duel-pick" data-setup-side="0" data-setup-hero="boy" aria-pressed="false">
+                <span class="pick-photo"><img src="assets/battle/player-boy-idle.png" alt=""></span>
+                <span class="pick-name">男探險家（校服）</span>
+              </button>
+              <button type="button" class="pick-card duel-pick" data-setup-side="0" data-setup-hero="girl" aria-pressed="false">
+                <span class="pick-photo"><img src="assets/battle/player-girl-idle.png" alt=""></span>
+                <span class="pick-name">女探險家（校服）</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="duel-setup-col">
+            <h2 class="duel-setup-title" id="setup-p2">玩家二：選擇校服探險家</h2>
+            <div class="duel-hero-row">
+              <button type="button" class="pick-card duel-pick" data-setup-side="1" data-setup-hero="boy" aria-pressed="false">
+                <span class="pick-photo"><img src="assets/battle/player-boy-idle.png" alt=""></span>
+                <span class="pick-name">男探險家（校服）</span>
+              </button>
+              <button type="button" class="pick-card duel-pick" data-setup-side="1" data-setup-hero="girl" aria-pressed="false">
+                <span class="pick-photo"><img src="assets/battle/player-girl-idle.png" alt=""></span>
+                <span class="pick-name">女探險家（校服）</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="duel-setup-foot">
+          <p class="duel-setup-hint">兩位同學可以選擇相同的校服。每局 5 題，先答對扣對方體力，答錯扣自己體力。</p>
+          <button type="button" class="btn orange duel-start-btn" id="setup-next" disabled>開始對戰</button>
+        </div>
+      </section>
+
+      <section class="practice duel-stage" id="duel-match" hidden aria-label="雙人對戰作答區">
+        <div class="duel-boards" id="duel-boards">
+          <div class="duel-board">
+            <p class="duel-board-label" id="board-label-0">玩家一</p>
+            <div id="choices-0" class="duel-side" role="group" aria-label="玩家一選項"></div>
+          </div>
+
+          <article class="duel-question" id="duel-question">
+            <p class="duel-kicker" id="duel-progress">第 1／5 題</p>
+            <div id="duel-media" class="duel-media" hidden></div>
+            <p class="duel-stem" id="duel-stem"></p>
+            <p class="duel-note" id="duel-note">左邊是玩家一，右邊是玩家二。先按先計分；答錯後，另一位仍可作答。</p>
+          </article>
+
+          <div class="duel-board">
+            <p class="duel-board-label" id="board-label-1">玩家二</p>
+            <div id="choices-1" class="duel-side" role="group" aria-label="玩家二選項"></div>
+          </div>
+        </div>
+
+        <div class="duel-end" id="duel-end" hidden>
+          <h2 id="end-title">打成平手！</h2>
+          <p id="end-body"></p>
+          <div class="duel-end-actions" id="duel-end-actions" hidden>
+            <button type="button" class="btn orange" id="rematch">再來一局</button>
+            <button type="button" class="btn sand" id="reselect">更換主角</button>
+            <a class="btn teal" href="index.html">返回主頁</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p id="live" class="sr-only" aria-live="polite"></p>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-card" id="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <p class="duel-sheet-kicker" id="sheet-kicker"></p>
+      <h2 id="sheet-title"></h2>
+      <p id="sheet-body"></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn orange" id="duel-next">繼續</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/sfx.js?v=20261218duel6"></script>
+  <script src="js/duel-bank.js?v=20261218duel6"></script>
+  <script src="js/duel.js?v=20261218duel6"></script>
+</body>
+</html>

@@ -55,7 +55,10 @@
         var card = document.getElementById(who + "-card");
         if (fill) fill.style.width = (value / HP_MAX) * 100 + "%";
         if (text) text.textContent = "HP " + value + "/" + HP_MAX;
-        if (meter) meter.setAttribute("aria-valuenow", String(value));
+        if (meter) {
+          meter.setAttribute("aria-valuemax", String(HP_MAX));
+          meter.setAttribute("aria-valuenow", String(value));
+        }
         if (card) card.classList.toggle("low", value > 0 && value <= 2);
       });
     }
@@ -187,7 +190,7 @@
       note: function (say) {
         if (phase !== "play") return;
         phase = "feedback";
-        openSheet("請先放砝碼", say, [
+        openSheet("請先作答", say, [
           {
             label: "知道了",
             kind: "orange",

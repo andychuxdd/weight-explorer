@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 210" role="img" aria-label="電子磅顯示 450 g，上面是麵包">
+<g transform="translate(130 96)"><path d="M-40 0 L-36 -26 C-36 -42 -18 -48 0 -48 C18 -48 36 -42 36 -26 L40 0 Z" fill="#E8A25D" stroke="#7A4918" stroke-width="3"/><path d="M-22 -38 L-10 -24 M0 -42 L12 -26 M18 -36 L28 -22" stroke="#FFF1D6" stroke-width="3.5" stroke-linecap="round"/></g>
+<rect x="44" y="96" width="172" height="14" rx="5" fill="#D5E6EE" stroke="#163A45" stroke-width="3"/>
+<path d="M36 110 H224 L234 192 Q130 202 26 192 Z" fill="#F4FBFE" stroke="#163A45" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="68" y="128" width="124" height="44" rx="8" fill="#D7F2E3" stroke="#163A45" stroke-width="3"/>
+<text x="130" y="159" text-anchor="middle" font-size="28" font-weight="800" fill="#163A45">450 g</text>
+<circle cx="206" cy="150" r="8" fill="#0E9AA7" stroke="#163A45" stroke-width="2.5"/>
+</svg>

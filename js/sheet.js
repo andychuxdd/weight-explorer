@@ -39,6 +39,7 @@
 
   function show(host, question) {
     host.innerHTML = "";
+    host.classList.toggle("has-many-rows", (question.rows || []).length >= 3);
     if (question.lead) {
       var lead = el("p", "ws-lead", question.lead);
       host.appendChild(lead);
@@ -64,6 +65,7 @@
       });
       host.appendChild(row);
     }
+
     function appendBlank(parent, part) {
       var input = document.createElement("input");
       input.className = "ws-blank" + (part.wide ? " wide" : "");
@@ -85,87 +87,120 @@
         appendBlank(cluster, part);
         line.appendChild(cluster);
       } else if (part.hl) {
-          var group = el("span", "ws-hl");
-          group.setAttribute("role", "group");
-          group.setAttribute("aria-label", "選擇重或輕");
-          group.setAttribute("data-answer", part.hl);
-          group.appendChild(el("span", "ws-paren", "（"));
-          ["重", "輕"].forEach(function (word, index) {
-            if (index) group.appendChild(el("span", "ws-slash", "／"));
-            var button = el("button", "ws-circle", word);
-            button.type = "button";
-            button.setAttribute("data-choice", word);
-            group.appendChild(button);
-          });
-          group.appendChild(el("span", "ws-paren", "）"));
-          line.appendChild(group);
-        } else if (part.pick) {
-          var picks = el("span", "ws-hl");
-          picks.setAttribute("role", "group");
-          picks.setAttribute("aria-label", "圈選答案");
-          picks.setAttribute("data-answer", part.answer);
-          picks.appendChild(el("span", "ws-paren", "（"));
-          part.pick.forEach(function (word, index) {
-            if (index) picks.appendChild(el("span", "ws-slash", "／"));
-            var label = typeof word === "string" ? word : word.label;
-            var button = el("button", "ws-circle" + (word.icon ? " has-icon" : ""));
-            button.type = "button";
-            if (word.icon) {
-              placeArt(button, word.icon, "", "ws-pick-art");
-              button.appendChild(el("span", "ws-pick-label", label));
-            } else {
-              button.textContent = label;
-            }
-            button.setAttribute("data-choice", label);
-            picks.appendChild(button);
-          });
-          picks.appendChild(el("span", "ws-paren", "）"));
-          line.appendChild(picks);
-        }
+        var group = el("span", "ws-hl is-compact");
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-label", "選擇重或輕");
+        group.setAttribute("data-answer", part.hl);
+        group.appendChild(el("span", "ws-paren is-open", "（"));
+        ["重", "輕"].forEach(function (word, index) {
+          if (index) group.appendChild(el("span", "ws-slash", "／"));
+          var button = el("button", "ws-circle", word);
+          button.type = "button";
+          button.setAttribute("data-choice", word);
+          button.setAttribute("aria-pressed", "false");
+          group.appendChild(button);
+        });
+        group.appendChild(el("span", "ws-paren is-close", "）"));
+        line.appendChild(group);
+      } else if (part.pick) {
+        var hasIcon = part.pick.some(function (word) { return typeof word !== "string" && word.icon; });
+        var hasMulti = part.pick.some(function (word) {
+          var lbl = typeof word === "string" ? word : word.label;
+          return !hasIcon && lbl.length > 1;
+        });
+        var picks = el("span", "ws-hl" + (hasIcon ? " has-icons" : hasMulti ? " has-pills" : " is-compact"));
+        picks.setAttribute("role", "group");
+        picks.setAttribute("aria-label", "圈選答案");
+        picks.setAttribute("data-answer", part.answer);
+        picks.appendChild(el("span", "ws-paren is-open", "（"));
+        part.pick.forEach(function (word, index) {
+          if (index) picks.appendChild(el("span", "ws-slash", "／"));
+          var label = typeof word === "string" ? word : word.label;
+          var cls = "ws-circle" + (word.icon ? " has-icon" : label.length > 1 ? " is-pill" : "");
+          var button = el("button", cls);
+          button.type = "button";
+          if (word.icon) {
+            placeArt(button, word.icon, "", "ws-pick-art");
+            button.appendChild(el("span", "ws-pick-label", label));
+          } else {
+            button.textContent = label;
+          }
+          button.setAttribute("data-choice", label);
+          button.setAttribute("aria-pressed", "false");
+          picks.appendChild(button);
+        });
+        picks.appendChild(el("span", "ws-paren is-close", "）"));
+        line.appendChild(picks);
+      }
     }
 
-    function compareAt(row) {
+    function hlIndexIn(row) {
       var index;
-      for (index = 0; index < row.length - 1; index += 1) {
-        if (row[index].hl && row[index + 1].blank) return index;
+      for (index = 0; index < row.length; index += 1) {
+        if (row[index].hl) return index;
       }
       return -1;
     }
 
     function renderCompare(line, row, hi) {
-      var wrap = el("span", "ws-compare");
-      var phrase = el("span", "ws-phrase");
-      var index = 0;
-      while (index < hi) {
-        var part = row[index];
-        var next = row[index + 1];
-        if (part.text && next && next.blank && index + 1 < hi) {
-          var cluster = el("span", "ws-keep");
-          cluster.appendChild(el("span", "ws-text", part.text));
-          appendBlank(cluster, next);
-          phrase.appendChild(cluster);
-          index += 2;
-        } else {
-          appendPart(phrase, part);
-          index += 1;
-        }
+      var splitAt = 0;
+      var k;
+      for (k = 0; k < hi; k += 1) {
+        if (row[k].blank) splitAt = k + 1;
       }
-      var answer = el("span", "ws-answer");
-      appendBlank(answer, row[hi + 1]);
+
+      var wrap = el("span", "ws-compare");
+
+      if (splitAt > 0) {
+        var prefix = el("span", "ws-prefix");
+        var p = 0;
+        while (p < splitAt) {
+          var pPart = row[p];
+          var pNext = row[p + 1];
+          if (pPart.text && pNext && pNext.blank && p + 1 < splitAt) {
+            var pCluster = el("span", "ws-keep");
+            pCluster.appendChild(el("span", "ws-text", pPart.text));
+            appendBlank(pCluster, pNext);
+            prefix.appendChild(pCluster);
+            p += 2;
+          } else {
+            appendPart(prefix, pPart);
+            p += 1;
+          }
+        }
+        wrap.appendChild(prefix);
+      }
+
+      var unit = el("span", "ws-compare-unit");
+      var phrase = el("span", "ws-phrase");
+      for (k = splitAt; k < hi; k += 1) {
+        appendPart(phrase, row[k]);
+      }
       var choice = el("span", "ws-choice");
       appendPart(choice, row[hi]);
-      wrap.appendChild(phrase);
-      wrap.appendChild(choice);
-      wrap.appendChild(answer);
+
+      unit.appendChild(phrase);
+      unit.appendChild(choice);
+
+      var after = row[hi + 1];
+      if (after && after.blank) {
+        var answer = el("span", "ws-answer");
+        appendBlank(answer, after);
+        unit.appendChild(answer);
+      } else if (after && after.text === "。") {
+        unit.appendChild(el("span", "ws-text ws-period", "。"));
+      }
+
+      wrap.appendChild(unit);
       line.appendChild(wrap);
     }
 
     var block = el("div", "ws-lines");
     (question.rows || []).forEach(function (row) {
       var line = el("div", "ws-line");
-      var compareIndex = compareAt(row);
-      if (compareIndex >= 0) {
-        renderCompare(line, row, compareIndex);
+      var hi = hlIndexIn(row);
+      if (hi >= 0) {
+        renderCompare(line, row, hi);
         block.appendChild(line);
         return;
       }
@@ -179,33 +214,20 @@
           appendBlank(cluster, next);
           line.appendChild(cluster);
           i += 1;
-        } else if (part.hl && next && next.blank) {
-          var joined = el("span", "ws-tail");
-          appendPart(joined, part);
-          var blankKeep = el("span", "ws-keep");
-          appendBlank(blankKeep, next);
-          joined.appendChild(blankKeep);
-          line.appendChild(joined);
-          i += 1;
-        } else if ((part.hl || part.pick) && next && next.text === "。") {
+        } else if (part.pick && next && next.text === "。") {
           var tail = el("span", "ws-tail");
           appendPart(tail, part);
-          tail.appendChild(el("span", "ws-text", "。"));
+          tail.appendChild(el("span", "ws-text ws-period", "。"));
           line.appendChild(tail);
           i += 1;
-        } else if (i === 0 && part.text && next && (next.hl || next.pick)) {
+        } else if (i === 0 && part.text && next && next.pick) {
           var withChoice = el("span", "ws-with");
           withChoice.appendChild(el("span", "ws-text", part.text));
           var choiceTail = el("span", "ws-tail");
           appendPart(choiceTail, next);
           var consumed = 1;
           if (row[i + 2] && row[i + 2].text === "。") {
-            choiceTail.appendChild(el("span", "ws-text", "。"));
-            consumed = 2;
-          } else if (row[i + 2] && row[i + 2].blank) {
-            var phraseBlank = el("span", "ws-keep");
-            appendBlank(phraseBlank, row[i + 2]);
-            choiceTail.appendChild(phraseBlank);
+            choiceTail.appendChild(el("span", "ws-text ws-period", "。"));
             consumed = 2;
           }
           i += consumed;

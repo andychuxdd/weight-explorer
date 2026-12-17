@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-label="天平，一邊標示 X，另一邊標示 Y">
+<line x1="150.0" y1="70" x2="150.0" y2="194" stroke="#6B7A82" stroke-width="10"/>
+<path d="M106.0 208 L194.0 208 L180.0 192 L120.0 192 Z" fill="#8C9AA1" stroke="#3E4C53" stroke-width="3"/>
+<line x1="42.00000000000001" y1="92" x2="258.0" y2="48" stroke="#6B7A82" stroke-width="9" stroke-linecap="round"/>
+<circle cx="150.0" cy="70" r="9" fill="#F2C14E" stroke="#3E4C53" stroke-width="3"/>
+<line x1="42.00000000000001" y1="92" x2="8.000000000000007" y2="170" stroke="#56646B" stroke-width="2.5"/>
+<line x1="42.00000000000001" y1="92" x2="76.0" y2="170" stroke="#56646B" stroke-width="2.5"/>
+<g transform="translate(42.00000000000001 170)"><path d="M-14 0 C-24 -12 -22 -28 -10 -38 L-12 -48 L12 -48 L10 -38 C22 -28 24 -12 14 0 Z" fill="#FF9F43" stroke="#9A4E12" stroke-width="3"/><path d="M-18 -18 Q0 -12 18 -18" fill="none" stroke="#FFF9F2" stroke-width="3"/></g>
+<ellipse cx="42.00000000000001" cy="172" rx="46" ry="8" fill="#C9D3D8" stroke="#3E4C53" stroke-width="3"/>
+<text x="42.00000000000001" y="204" text-anchor="middle" font-size="24" font-weight="800" fill="#0A6B74">X</text>
+<line x1="258.0" y1="48" x2="224.0" y2="126" stroke="#56646B" stroke-width="2.5"/>
+<line x1="258.0" y1="48" x2="292.0" y2="126" stroke="#56646B" stroke-width="2.5"/>
+<g transform="translate(258.0 126)"><path d="M-20 -4 C-18 -26 -10 -36 0 -36 C10 -36 18 -26 20 -4 Z" fill="#78C2AD" stroke="#2B6B5A" stroke-width="3"/><line x1="-24" y1="-4" x2="24" y2="-4" stroke="#2B6B5A" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-40" r="4" fill="#F2C14E" stroke="#2B6B5A" stroke-width="2"/></g>
+<ellipse cx="258.0" cy="128" rx="46" ry="8" fill="#C9D3D8" stroke="#3E4C53" stroke-width="3"/>
+<text x="258.0" y="160" text-anchor="middle" font-size="24" font-weight="800" fill="#0A6B74">Y</text>
+</svg>

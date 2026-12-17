@@ -4,41 +4,62 @@
   if (!window.Hero || Hero.require("level3.html")) return;
 
   var ART = "assets/worksheet/";
+  var OBJ = "assets/objects/";
 
-  function choice(label, file) {
-    return { label: label, icon: ART + file };
+  function choice(label, path) {
+    var src = path.indexOf("/") >= 0 ? path : ART + path;
+    return { label: label, icon: src };
   }
 
-  function blocks() {
-    var cucumber = { name: "黃瓜", icon: ART + "cucumber.svg", wide: true };
-    var chili = { name: "辣椒", icon: ART + "chili.svg", wide: false };
+  function blockCompare(heavy, light, figs) {
     var heavyFirst = Math.random() < 0.5;
-    var first = heavyFirst ? cucumber : chili;
-    var second = heavyFirst ? chili : cucumber;
+    var first = heavyFirst ? heavy : light;
+    var second = heavyFirst ? light : heavy;
     var answer = heavyFirst ? "重" : "輕";
+    var diff = String(Number(heavy.blocks) - Number(light.blocks));
     return {
       lead: "看看以下各天平，回答以下各題。",
-      figs: [
-        { src: ART + "bal-cucumber.svg", alt: "天平，一邊是黃瓜，另一邊是積木" },
-        { src: ART + "bal-chili.svg", alt: "天平，一邊是辣椒，另一邊是積木" }
-      ],
+      figs: figs,
       rows: [
-        [{ icon: cucumber.icon, alt: "黃瓜", wide: true }, { text: "重" }, { blank: "8", suffix: "塊積木。" }],
-        [{ icon: chili.icon, alt: "辣椒" }, { text: "重" }, { blank: "4", suffix: "塊積木。" }],
+        [{ icon: heavy.icon, alt: heavy.name, wide: heavy.wide }, { text: "重" }, { blank: String(heavy.blocks), suffix: "塊積木。" }],
+        [{ icon: light.icon, alt: light.name, wide: light.wide }, { text: "重" }, { blank: String(light.blocks), suffix: "塊積木。" }],
         [
           { icon: first.icon, alt: first.name, wide: first.wide },
-          { text: first.name + "比" },
+          { text: "比" },
           { icon: second.icon, alt: second.name, wide: second.wide },
           { hl: answer },
-          { blank: "4", suffix: "塊積木。" }
+          { blank: diff, suffix: "塊積木。" }
         ]
       ],
-      say: "黃瓜重 8 塊積木，辣椒重 4 塊積木。" + first.name + "比" + second.name + answer + " 4 塊積木。"
+      say: heavy.name + "重 " + heavy.blocks + " 塊積木，" + light.name + "重 " + light.blocks + " 塊積木。" + first.name + "比" + second.name + answer + " " + diff + " 塊積木。"
     };
   }
 
   var POOL = [
-    blocks(),
+    blockCompare(
+      { name: "黃瓜", icon: ART + "cucumber.svg", blocks: 8, wide: true },
+      { name: "辣椒", icon: ART + "chili.svg", blocks: 4, wide: false },
+      [
+        { src: ART + "bal-cucumber.svg", alt: "天平，一邊是黃瓜，另一邊是積木" },
+        { src: ART + "bal-chili.svg", alt: "天平，一邊是辣椒，另一邊是積木" }
+      ]
+    ),
+    blockCompare(
+      { name: "梨", icon: ART + "pear.svg", blocks: 6, wide: false },
+      { name: "香蕉", icon: ART + "banana.svg", blocks: 3, wide: true },
+      [
+        { src: ART + "bal-pear.svg", alt: "天平，一邊是梨，另一邊是積木" },
+        { src: ART + "bal-banana.svg", alt: "天平，一邊是香蕉，另一邊是積木" }
+      ]
+    ),
+    blockCompare(
+      { name: "茄子", icon: ART + "eggplant.svg", blocks: 7, wide: true },
+      { name: "番茄", icon: ART + "tomato.svg", blocks: 5, wide: false },
+      [
+        { src: ART + "bal-eggplant.svg", alt: "天平，一邊是茄子，另一邊是積木" },
+        { src: ART + "bal-tomato.svg", alt: "天平，一邊是番茄，另一邊是積木" }
+      ]
+    ),
     {
       lead: "選一個較合適的自訂單位。",
       figs: [
@@ -75,6 +96,28 @@
         { text: "的重量較合適。" }
       ]],
       say: "用硬幣來量度錢罌的重量較合適。"
+    },
+    {
+      lead: "選一個較合適的自訂單位。",
+      rows: [[
+        { text: "用" },
+        { pick: [choice("擦膠", OBJ + "eraser.png"), choice("書包", OBJ + "backpack.png")], answer: "擦膠" },
+        { text: "來量度" },
+        { icon: ART + "pencilcase.svg", alt: "鉛筆盒", wide: true },
+        { text: "的重量較合適。" }
+      ]],
+      say: "用擦膠來量度鉛筆盒的重量較合適。"
+    },
+    {
+      lead: "選一個較合適的自訂單位。",
+      rows: [[
+        { text: "用" },
+        { pick: [choice("萬字夾", "clip.svg"), choice("蘋果", OBJ + "apple.png")], answer: "蘋果" },
+        { text: "來量度" },
+        { icon: OBJ + "watermelon.png", alt: "西瓜" },
+        { text: "的重量較合適。" }
+      ]],
+      say: "用蘋果來量度西瓜的重量較合適。"
     }
   ];
 
@@ -99,6 +142,7 @@
   rounds = shuffle(POOL);
   battle = Battle.create({
     total: rounds.length,
+    hp: rounds.length,
     bossSrc: "assets/battle/boss-weight.svg",
     winExtra: "你已用自訂單位量度和比較。",
     loseExtra: "請再用相同的單位試一次。",

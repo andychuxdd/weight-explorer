@@ -4,7 +4,7 @@
   if (!window.Hero || Hero.require("level1.html")) return;
 
   var ART = "assets/worksheet/";
-  var APPLE = "assets/objects/apple.png";
+  var OBJ = "assets/objects/";
   var LEAD = "比較以下各組物件的重量，把答案圈起來。";
 
   function order(heavy, light) {
@@ -23,7 +23,7 @@
       pair: pair,
       rows: [[
         { icon: picked.first.icon, alt: picked.first.name },
-        { text: picked.first.name + "比" },
+        { text: "比" },
         { icon: picked.second.icon, alt: picked.second.name },
         { hl: picked.answer },
         { text: "。" }
@@ -35,12 +35,12 @@
   var POOL = [
     sentence(
       {
-        heavy: { name: "蘋果", icon: APPLE },
+        heavy: { name: "蘋果", icon: OBJ + "apple.png" },
         light: { name: "草莓", icon: ART + "strawberry.svg" }
       },
       [
         { src: ART + "strawberry.svg", alt: "草莓", name: "草莓", side: "左邊" },
-        { src: APPLE, alt: "蘋果", name: "蘋果", side: "右邊" }
+        { src: OBJ + "apple.png", alt: "蘋果", name: "蘋果", side: "右邊" }
       ]
     ),
     sentence(
@@ -51,6 +51,56 @@
       [
         { src: ART + "noodle.svg", alt: "碗裝麵", name: "碗裝麵", side: "左邊" },
         { src: ART + "biscuit.svg", alt: "一包餅乾", name: "一包餅乾", side: "右邊" }
+      ]
+    ),
+    sentence(
+      {
+        heavy: { name: "西瓜", icon: OBJ + "watermelon.png" },
+        light: { name: "蘋果", icon: OBJ + "apple.png" }
+      },
+      [
+        { src: OBJ + "watermelon.png", alt: "西瓜", name: "西瓜", side: "左邊" },
+        { src: OBJ + "apple.png", alt: "蘋果", name: "蘋果", side: "右邊" }
+      ]
+    ),
+    sentence(
+      {
+        heavy: { name: "足球", icon: OBJ + "football.png" },
+        light: { name: "乒乓球", icon: OBJ + "pingpong.png" }
+      },
+      [
+        { src: OBJ + "pingpong.png", alt: "乒乓球", name: "乒乓球", side: "左邊" },
+        { src: OBJ + "football.png", alt: "足球", name: "足球", side: "右邊" }
+      ]
+    ),
+    sentence(
+      {
+        heavy: { name: "載滿書本的書包", icon: OBJ + "backpack.png" },
+        light: { name: "字典", icon: OBJ + "dictionary.png" }
+      },
+      [
+        { src: OBJ + "backpack.png", alt: "載滿書本的書包", name: "載滿書本的書包", side: "左邊" },
+        { src: OBJ + "dictionary.png", alt: "字典", name: "字典", side: "右邊" }
+      ]
+    ),
+    sentence(
+      {
+        heavy: { name: "字典", icon: OBJ + "dictionary.png" },
+        light: { name: "擦膠", icon: OBJ + "eraser.png" }
+      },
+      [
+        { src: OBJ + "eraser.png", alt: "擦膠", name: "擦膠", side: "左邊" },
+        { src: OBJ + "dictionary.png", alt: "字典", name: "字典", side: "右邊" }
+      ]
+    ),
+    sentence(
+      {
+        heavy: { name: "裝有水的水樽", icon: OBJ + "bottle.png" },
+        light: { name: "鉛筆", icon: OBJ + "pencil.png" }
+      },
+      [
+        { src: OBJ + "bottle.png", alt: "裝有水的水樽", name: "裝有水的水樽", side: "左邊" },
+        { src: OBJ + "pencil.png", alt: "鉛筆", name: "鉛筆", side: "右邊" }
       ]
     )
   ];
@@ -76,6 +126,7 @@
   rounds = shuffle(POOL);
   battle = Battle.create({
     total: rounds.length,
+    hp: rounds.length,
     bossSrc: "assets/battle/boss-feel-idle.png",
     bossPoses: {
       idle: "assets/battle/boss-feel-idle.png",

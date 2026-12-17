@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-label="天平，一邊標示 L，另一邊標示 M">
+<line x1="150.0" y1="70" x2="150.0" y2="194" stroke="#6B7A82" stroke-width="10"/>
+<path d="M106.0 208 L194.0 208 L180.0 192 L120.0 192 Z" fill="#8C9AA1" stroke="#3E4C53" stroke-width="3"/>
+<line x1="42.00000000000001" y1="92" x2="258.0" y2="48" stroke="#6B7A82" stroke-width="9" stroke-linecap="round"/>
+<circle cx="150.0" cy="70" r="9" fill="#F2C14E" stroke="#3E4C53" stroke-width="3"/>
+<line x1="42.00000000000001" y1="92" x2="8.000000000000007" y2="170" stroke="#56646B" stroke-width="2.5"/>
+<line x1="42.00000000000001" y1="92" x2="76.0" y2="170" stroke="#56646B" stroke-width="2.5"/>
+<g transform="translate(42.00000000000001 170)"><ellipse cx="0" cy="-20" rx="24" ry="18" fill="#F6D365" stroke="#9A6B12" stroke-width="3"/><path d="M-24 -22 Q-38 -28 -34 -38" fill="none" stroke="#9A6B12" stroke-width="4" stroke-linecap="round"/><path d="M22 -28 C36 -30 36 -10 22 -12" fill="none" stroke="#9A6B12" stroke-width="4"/><ellipse cx="0" cy="-38" rx="12" ry="4" fill="#F6D365" stroke="#9A6B12" stroke-width="3"/><circle cx="0" cy="-44" r="4" fill="#9A6B12"/></g>
+<ellipse cx="42.00000000000001" cy="172" rx="46" ry="8" fill="#C9D3D8" stroke="#3E4C53" stroke-width="3"/>
+<text x="42.00000000000001" y="204" text-anchor="middle" font-size="24" font-weight="800" fill="#0A6B74">L</text>
+<line x1="258.0" y1="48" x2="224.0" y2="126" stroke="#56646B" stroke-width="2.5"/>
+<line x1="258.0" y1="48" x2="292.0" y2="126" stroke="#56646B" stroke-width="2.5"/>
+<g transform="translate(258.0 126)"><rect x="-18" y="-38" width="32" height="38" rx="6" fill="#7FB3D5" stroke="#2D5A7B" stroke-width="3"/><path d="M14 -30 C28 -30 28 -10 14 -10" fill="none" stroke="#2D5A7B" stroke-width="4"/><ellipse cx="-2" cy="-38" rx="16" ry="5" fill="#DDF1FA" stroke="#2D5A7B" stroke-width="2.5"/></g>
+<ellipse cx="258.0" cy="128" rx="46" ry="8" fill="#C9D3D8" stroke="#3E4C53" stroke-width="3"/>
+<text x="258.0" y="160" text-anchor="middle" font-size="24" font-weight="800" fill="#0A6B74">M</text>
+</svg>

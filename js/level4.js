@@ -46,7 +46,7 @@
       ],
       rows: [
         [{ text: other + "重" }, { blank: otherKg, suffix: "公斤。" }],
-        [{ text: subject + "重" }, { blank: subjectKg, suffix: "公斤，比" + other }, { hl: answer }, { blank: "5", suffix: "公斤。" }]
+        [{ text: subject + "重" }, { blank: subjectKg, suffix: "公斤，" }, { text: "比" + other }, { hl: answer }, { blank: "5", suffix: "公斤。" }]
       ],
       say: other + "重 " + otherKg + " 公斤。" + subject + "重 " + subjectKg + " 公斤，比" + other + answer + " 5 公斤。"
     };
@@ -66,7 +66,7 @@
         [{ icon: light.icon, alt: light.name }, { text: "重" }, { blank: light.value, suffix: unit }],
         [
           { icon: first.icon, alt: first.name },
-          { text: first.name + "比" },
+          { text: "比" },
           { icon: second.icon, alt: second.name },
           { hl: answer },
           { blank: diff, suffix: unit }

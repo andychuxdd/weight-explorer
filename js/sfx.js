@@ -153,6 +153,16 @@
       this.sweep(196, 82, 0.26, "sine", 0.22, 0);
     },
 
+    tap: function () {
+      this.tone(620, 0.05, "sine", 0.11, 0);
+    },
+
+    draw: function () {
+      this.tone(440, 0.14, "sine", 0.16, 0);
+      this.tone(523, 0.16, "sine", 0.16, 0.14);
+      this.tone(440, 0.22, "triangle", 0.14, 0.28);
+    },
+
     win: function () {
       var notes = [523, 659, 784, 1046];
       for (var i = 0; i < notes.length; i += 1) this.tone(notes[i], 0.16, "sine", 0.18, i * 0.11);
